@@ -78,10 +78,16 @@ Použij kaskádově, první „ano" je doporučená metoda.
    decision log v repu.
 4. **Cesta do produkce přes automat:** gates jen na vítěze, skóre ze 100,
    checkpointy, PR s AI provenance (§ AI code provenance v [`07`](07-handoff-do-vyvoje.md)).
-5. **Měření outcome** (`/pm retro`): % LOC vítěze v produkci, days-to-prod,
-   T+7/30/60/90. Důkazy o účinnosti metody dnes nemá nikdo, Pflanzer
+5. **Malá skupina se zástupci celého procesu a standard dodaný na
+   začátku:** metoda stojí na tezi, že AI zrychlí firmu jen tam, kde je
+   zastoupen každý, kdo má v procesu slovo; zástupci dodají firemní
+   standard (`.pflanzer/STANDARD.md`) před první stavbou a nasazení jde po
+   stupních, nejdřív ukázka, pak pilot (ADR-0029, ADR-0030). Je to
+   předpoklad metody, ne změřený výsledek.
+6. **Měření outcome** (`/pm retro`): % LOC vítěze v produkci (údaj bez
+   cíle), days-to-prod, T+7/30/60/90. Důkazy o účinnosti metody dnes nemá nikdo, Pflanzer
    včetně; tool je začíná sbírat.
-6. **Governance jako volitelná vrstva** (AI Act, DORA, Track S) bez změny
+7. **Governance jako volitelná vrstva** (AI Act, DORA, Track S) bez změny
    modelu účasti.
 
 Dříve silné argumenty — „AI viditelně generuje kód před stakeholdery",

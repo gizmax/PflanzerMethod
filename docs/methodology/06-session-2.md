@@ -69,6 +69,13 @@ pflanzer decide resolve --slug <slug> --feedback-id <id> --by "<jméno>" --note 
   doporučení (ADR-0023).
 - **Mlčení:** nevetovací role = „no objection"; vetovací role bez
   vyjádření = Rozhodnutí je jen review (ADR-0017).
+- **Zástupce bez feedbacku:** `decide prep` varuje, když některý zástupce
+  kroku cesty feedback nedal. Decider se před Go rozhodne, zda počká, nebo
+  zapíše „no objection" (u vetovacích rolí viz výše).
+- **Odchylky od firemního standardu** (ADR-0030): odchylky vítěze od
+  `.pflanzer/STANDARD.md` se před Go zapíšou
+  (`pflanzer standard deviation add`) a jdou do `SHIP.md`. Nevyplněná část
+  standardu je tam otevřené riziko.
 
 ## Top 3 spory
 

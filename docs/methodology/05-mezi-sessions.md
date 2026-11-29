@@ -40,6 +40,13 @@ k upgradu stupně nebo odkladu Rozhodnutí (ADR-0017).
   rozdíl od stavu, který viděl.
 - **Ostatní zástupci** (byznys, produkt, design, právo): klikají na
   preview a píšou feedback v hubu.
+- **Zástupci připomínkují proti své části firemního standardu**
+  (`.pflanzer/STANDARD.md`, ADR-0030): design proti Designu, bezpečnost &
+  právo, provoz a produkt proti Požadavkům, vývoj a reviewer proti Kódu
+  a Hotovému PR. Rozlišují dvě věci: „tohle je proti standardu“ (oprava
+  varianty, nebo zapsaná odchylka) a „tohle ve standardu chybí“ (podnět
+  doplnit `STANDARD.md`, ne vada varianty). Splnění standardu nástroj
+  neověřuje; hlídají ho brány kvality a právě tito zástupci.
 - **Builder** zapracovává připomínky ve větvích (preview se aktualizuje),
   neprodukuje čtvrtou variantu.
 - **Facilitátor/PdM** hlídá termín a pokrytí kroků cesty; chybějící hlasy

@@ -205,3 +205,52 @@ Facilitátor je nejčastější bod selhání. Šest vzorců:
 Buildu dělá spolufacilitátor nebo Champion; po 10 Buildech kalibrace
 v komunitě praxe. Facilitátor je architekt odpovědnosti: rozhoduje, kdy AI
 mluví, kdy člověk mlčí a kdy se konflikt eskaluje.
+
+## 14. Firma nemá design manuál
+
+**Situace.** Část Design ve `.pflanzer/STANDARD.md` nemá co doplnit: manuál,
+knihovna komponent ani tokeny neexistují.
+
+**Co dělat.** Zástupce designu napíše do části **„nemáme“**. Je to platná
+odpověď (ADR-0030), ne chyba; `pflanzer doctor` varuje jen na nevyplněnou
+část. Design pak vychází z komponent, které repo už má
+(`INTEGRATION_GUIDE.md`). Chybějící manuál se v `SHIP.md` neskrývá, je vidět
+jako „nemáme“.
+
+**Kdo rozhoduje.** Zástupce designu.
+
+## 15. Standardy si odporují
+
+**Situace.** Část Kód říká jedno, část Design nebo Požadavky druhé
+(např. knihovna komponent proti pravidlu pro přístupnost).
+
+**Co dělat.** Neprůměruj. Rozhodne **zástupce kroku**, jehož se věc týká;
+varianta se upraví, nebo se zapíše odchylka
+(`pflanzer standard deviation add --slug <slug> --part <část> --text "…"`),
+která jde do `SHIP.md`. Spor, který zástupci nevyřeší, je téma Rozhodnutí.
+Podnět opravit samotný standard je „tohle ve standardu chybí“ ze sběru
+feedbacku.
+
+**Kdo rozhoduje.** Zástupce kroku; při sporu Decider.
+
+## 16. Tým zůstane u ukázek
+
+**Situace.** Ukázka (stupeň 1) se opakuje, k pilotu se nikdo neodhodlá.
+
+**Co dělat.** Ukázka není výsledek metody a neměří dodání do produkce
+(ADR-0029). Přechod na pilot vyžaduje, aby Decider řekl, že věc stojí za
+pilot, a tým měl metriku, kill kritérium a jména šesti kroků. Retro eviduje,
+kolik ukázek přešlo v pilot; metoda se z ukázek nehodnotí.
+
+**Kdo rozhoduje.** Decider.
+
+## 17. Jeden vývojář s AI chce metodu obejít
+
+**Situace.** „Já to s AI postavím sám za víkend, skupina je zbytečná."
+
+**Co dělat.** Připomeň hlavní tezi ([`01`](01-filozofie-a-kdy-pouzit.md)):
+práce s AI zrychlí firmu jen v malé skupině, kde je zastoupen každý, kdo
+má v procesu firmy slovo. Sám člověk s AI narazí na hranici svého
+oddělení: napojení, nasazení, bezpečnost, právo. Nabídni ukázku s malou
+skupinou (jádro 3–4, ostatní na krátký náhled).
+**Kdo rozhoduje.** Decider; do produkce jde kód jen přes Ship.

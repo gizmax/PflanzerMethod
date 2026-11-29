@@ -49,8 +49,11 @@ aby se nesoutěžilo o drobnosti:
 - **B — vedený multi-step:** průvodce/wizard, víc kroků, víc vedení.
 - **C — chytré defaulty:** předvyplnění, automatika, nejméně zásahů uživatele.
 
-Každý prompt čte `.pflanzer/CONSTITUTION.md` a `docs/INTEGRATION_GUIDE.md`
-a ukládá AI **pouštět lint/typy/testy/build průběžně**.
+Každý prompt čte `docs/INTEGRATION_GUIDE.md`, `.pflanzer/CONSTITUTION.md`
+a jako třetí dokument firemní standard `.pflanzer/STANDARD.md` (ADR-0030;
+části vyplnili zástupci kroků před první stavbou, „nemáme“ je platná
+odpověď) a ukládá AI **pouštět lint/typy/testy/build průběžně**. Buildeři
+standard čtou před stavbou; nástroj ale neověřuje, že kód standard splňuje.
 
 ### Kontroly průběžně
 
@@ -100,8 +103,11 @@ vývojářský pár ukáže `git diff --stat <base>...HEAD` a
 `git log --oneline <base>..HEAD` a řekne tři věty: **reuse** (co existující
 použil nebo upravil), **nové** (co přibylo), **mock** (co je stub a v produkci
 by chybělo); volitelně kolik scénářů z `tests/acceptance/<slug>.feature`
-projelo. Výsledek jde do `diff_summary` zápisu. Dimenze effort a risk se
-skórují až po walkthrough.
+projelo. K tomu patří **odchylky od firemního standardu**: kde varianta
+standard nesplňuje a proč. Zapíšou se
+(`pflanzer standard deviation add --slug <slug> --part design --text "…"`)
+a jdou do `SHIP.md`. Výsledek jde do `diff_summary` zápisu. Dimenze effort
+a risk se skórují až po walkthrough.
 
 ## Tiché hlasování a zápis
 
@@ -173,7 +179,10 @@ Ano: vývojář sdílí **jednu obrazovku** (jeho Claude Code + běžící varia
 
 ## Odchylky podle stupně
 
-- **Quick** (`/pm live`): Kickoff + Build v jednom, 1 kolo stavby × ~30 min
+- **Quick** (`/pm live`) je **první stupeň nasazení, ukázka** (ADR-0029):
+  dělá ji malá skupina (jádro 3–4, Decider 15 min, bezpečnost a provoz na
+  náhled bez podpisu), kód se zahazuje a ukázka není důkaz účinnosti
+  metody. Kickoff + Build v jednom, 1 kolo stavby × ~30 min
   → silent vote → shortlist. Checkpoint bezpečnost & právo se odkládá,
   před pilotem se doběhne (`/pm triage`). Jen risk profil
   `throwaway`/`pilot`; Decider je jen na prvních 15 min.

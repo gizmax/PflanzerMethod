@@ -147,6 +147,22 @@ Trigger: zadání přes 3+ týmy, komplexní doména, regulovaný SDLC. Integrat
 map, breaking-change registr, ADR drafty. AI proxy: jen typické vzory
 (Režim 2).
 
+## Kdo dodává firemní standard
+
+> ADR-0030. `.pflanzer/STANDARD.md` má čtyři části; každou vyplní zástupce
+> svého kroku před první stavbou (stačí odkaz, „nemáme“ je platná odpověď).
+> Zástupci kroků a role, které jejich krok pokrývají:
+
+| Část standardu | Dodává krok | Role katalogu |
+|----------------|-------------|---------------|
+| Kód a frameworky | Vývoj | #4 Frontend, #5 Backend, #18 Architect (je-li v sestavě) |
+| Design | Design | #6 UX designer, #16 UX writer (tón textů), #11 Accessibility |
+| Požadavky | Bezpečnost & právo, Provoz, Produkt | #7 Security, #10 Legal / DPO, #15 DevOps, #2 PdM; #11 Accessibility (přístupnost) |
+| Hotový PR | Vývoj, reviewer | #4, #5, #9 EM, #8 QA (co musí splnit testy) |
+
+Role, které nejsou v místnosti, dodávají standard z cesty: část vyplní
+zástupce kroku, ne AI. Role mimo tabulku standard jen čtou.
+
 ## Výběr zástupců — rychlý strom
 
 1. **Vždy:** Decider (#1), PdM (#2), vývojář (#4 a/nebo #5), designér
@@ -189,7 +205,10 @@ Cross-cutting:
 
 > ADR-0023. Krok cesty smí mít místo jména `AI` (v zadání `AI` nebo
 > `AI:<agent>`, např. `AI:ux-expert`) — ale jen podle tabulky. AI **připraví**,
-> **člověk podepisuje**. Tří režimy výše se to týká takto:
+> **člověk podepisuje**. Je to **nouzové řešení**, ne výchozí stav: hlavní
+> teze metody stojí na tom, že je zastoupen každý, kdo má v procesu firmy
+> slovo. `pflanzer report summary` v oddílu „Zastoupení cesty“ ukazuje, kde
+> krok zastupuje AI. Tří režimů výše se to týká takto:
 
 | Krok cesty | Režim | AI náhrada | Kdo podepíše |
 |------------|-------|-----------|--------------|
