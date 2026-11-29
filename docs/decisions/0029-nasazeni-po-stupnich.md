@@ -2,7 +2,7 @@
 
 **Pflanzer Method | pflanzer.cz/method**
 
-**Status:** Proposed · 2026-11-29
+**Status:** Accepted · 2026-11-29
 **Související:** ADR-0017 (stupně Quick / Lean / Full), ADR-0021 (malá
 skupina, celá cesta), ADR-0023 (AI náhrada chybějící role), ADR-0025 až
 0028, [`../research/vibe-coding-ve-firmach-2026.md`](../research/vibe-coding-ve-firmach-2026.md)
@@ -36,7 +36,7 @@ tedy často přichází s hotovou skicou, ne s prázdným zadáním.
 
 ## Rozhodnutí
 
-Navrhuje se varianta **B**.
+Varianta **B**.
 
 1. **Stupeň 1, ukázka.** Odpověď „demo“ v Kickoffu, stupeň Quick,
    `/pm live`. Stačí Decider na 15 minut a jeden vývojář; produkt a design
@@ -69,9 +69,9 @@ Navrhuje se varianta **B**.
 ## Důsledky
 
 - `zacni.md` začíná třemi stupni; checklist a okna se vztahují k pilotu.
-  `pro-decidera.md`, `00-tldr.md` a web dostanou stejné pořadí.
-- `/pm` v repu bez projektu nabídne jako první ukázku, dnes ji zmiňuje jen
-  jednou větou. To je změna nástroje a přijde zvlášť.
+  `pro-decidera.md` a `00-tldr.md` mají stejné pořadí; web zatím ne.
+- `/pm` v repu bez projektu nabízí jako první krok ukázku (`/pm live`);
+  tým, který ukázku už má, jde na `/pm start`.
 - Časy stupně 1 jsou plán z dokumentace, ne měření. První ukázky je mají
   ověřit; `report summary` čas Buildu zapisuje.
 - Ukázka nesmí být vydávána za výsledek metody: neměří dodání do produkce.

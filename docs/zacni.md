@@ -16,7 +16,7 @@ regulované banky, nativní mobilní appky ani projekt bez člověka, který sm�
 ## Nasazení ve třech stupních
 
 Nezačínejte pilotem. Každý stupeň má vlastní výsledek a podmínku, kdy jít dál
-(návrh [ADR-0029](decisions/0029-nasazeni-po-stupnich.md)).
+([ADR-0029](decisions/0029-nasazeni-po-stupnich.md)).
 
 | Stupeň | Co uděláte | Kdo, kolik | Výsledek | Dál jdete, když |
 |---|---|---|---|---|

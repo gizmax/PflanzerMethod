@@ -134,9 +134,10 @@ inicializované (existuje `.pflanzer/project.toml` a `docs/INTEGRATION_GUIDE.md`
 Není-li, jdi rovnou do sekce „Od nuly“ níže. Je-li, spusť `pflanzer doctor`
 a podle výsledku doporuč **jediný** krok:
 
-- „připraveno ke Kickoffu: ano“ → „Další krok: `/pm start` — Decider + jádro,
-  15 min.“ (Pro malý interní tool v jednom sezení zmiň `/pm live` jednou
-  větou, ne jako rovnocennou volbu.)
+- „připraveno ke Kickoffu: ano“ → „Další krok: `/pm live "co řešíme"` —
+  ukázka (demo): vývojář půl dne, Decider 15 min, bez podpisů, kód se
+  zahazuje.“ Jednou větou dodej: kdo ukázku už má a chce pilot, jde na
+  `/pm start` (ADR-0029: nejdřív ukázka, potom pilot).
 - „ne“ → vypiš, co chybí a jak to opravit (doctor to říká), a krok „oprav a
   spusť znovu `/pm`“.
 

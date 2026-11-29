@@ -22,6 +22,9 @@ Povrch je jednoduchý: jeden vstup `/pm`, pět kroků
 2. nejvýš 5 lidí naráz (jádro 3–4 celou dobu, ostatní na krátká okna),
 3. co umí zkontrolovat automat, nepotřebuje člověka v místnosti.
 
+Nasazuje se ve třech stupních (ADR-0029): **ukázka** za půl dne (`/pm live`,
+bez podpisů, kód se zahazuje), potom **pilot**, potom další piloty.
+
 Složitost je pod povrchem: v toolu (`pflanzer`), v ADR a v referenčních
 dokumentech níže. Effort ~6–8 PD, kalendářně ~8 dní.
 
