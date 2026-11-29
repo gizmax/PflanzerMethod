@@ -44,6 +44,8 @@
       "mainEntity": [
         {"@type": "Question", "name": "Čím se Pflanzer Method liší od design sprintu nebo hackathonu?",
          "acceptedAnswer": {"@type": "Answer", "text": "Výstupem je běžící kód ve vašem repozitáři a u společných sessions sedí i bezpečnost, právo a provoz. Nástroj vede podpisy oken, automatické kontroly a předání vítězné varianty do vývoje jako pull request."}},
+        {"@type": "Question", "name": "Proč ne jeden šikovný vývojář s AI?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Sám narazí na hranici svého oddělení a jeho výsledek pak čeká na schválení ostatních. V malé skupině se zástupci všech kroků se připomínkuje a podepisuje během práce, takže se nasazení o pozdní schvalování nezdrží."}},
         {"@type": "Question", "name": "Musíme používat Claude Code?",
          "acceptedAnswer": {"@type": "Answer", "text": "Ne. Příkaz pflanzer funguje z terminálu, od Kickoffu přes pflanzer start až po Ship. Claude Code přidá jediný vstupní příkaz /pm a AI buildera."}},
         {"@type": "Question", "name": "Co když nemáme bezpečáka, designéra nebo člověka z provozu?",
@@ -404,13 +406,13 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="hero-row">
     <p class="lead">Pflanzer Method je open source metoda a&nbsp;nástroj pro AI vývoj ve firmě. Posadí byznys, produkt, design, vývoj, bezpečnost i&nbsp;provoz ke společným sessions. AI během tříhodinového Buildu postaví tři běžící varianty, o&nbsp;Go, Iterate nebo Kill rozhodnete do týdne a&nbsp;vítěz jde s&nbsp;podpisy jako pull request do vývoje.</p>
     <div class="ctas">
-      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Spustit první pilot</a>
+      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Začít ukázkou</a>
       <a class="btn ghost" href="#pilot" data-goatcounter-click="cta-hero-pilot">Probrat pilot</a>
     </div>
   </div>
   <ul class="proof" aria-label="Fakta o metodě">
     <li>Open source, licence MIT</li>
-    <li>955 automatických testů</li>
+    <li>968 automatických testů</li>
     <li><a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md">Srovnání 13 metod AI vývoje</a></li>
   </ul>
 </div>
@@ -533,7 +535,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
       <div class="step" data-n="2"><span class="when">Build, 3 h</span><h3>Tři běžící varianty</h3><p>AI postaví varianty A, B a&nbsp;C ve vašem repozitáři. Jádro sedí u&nbsp;jedné obrazovky. <code>/pm build</code></p></div>
       <div class="step" data-n="3"><span class="when">Sběr feedbacku, 3–5 dní</span><h3>Zástupci klikají a&nbsp;píšou</h3><p>Jedna adresa, heslo zvlášť. Každý napíše, co funguje a&nbsp;co ne, přímo k&nbsp;obrazovce. <code>pflanzer share</code></p></div>
       <div class="step" data-n="4"><span class="when">Rozhodnutí, 60–90 min</span><h3>Rozhoduje se nad běžícím kódem</h3><p>Decider řekne Go, Iterate nebo Kill a&nbsp;hlasuje poslední. Kill je platný výsledek. <code>/pm decide</code></p></div>
-      <div class="step" data-n="5"><span class="when">Ship, 1–2 dny</span><h3>Do produkce s&nbsp;podpisy</h3><p>Vítěz projde automatickými kontrolami. Zadání, bezpečnost a&nbsp;provoz jsou podepsané během cesty a&nbsp;jejich podmínky jsou v&nbsp;textu PR. Po 30 dnech retro změří, kolik kódu v&nbsp;produkci zůstalo. <code>/pm ship</code></p></div>
+      <div class="step" data-n="5"><span class="when">Ship, 1–2 dny</span><h3>Do produkce s&nbsp;podpisy</h3><p>Vítěz projde automatickými kontrolami. Zadání, bezpečnost a&nbsp;provoz jsou podepsané během cesty a&nbsp;jejich podmínky jsou v&nbsp;textu PR. Retro po nasazení měří dobu dodání proti stavu před pilotem a&nbsp;počítá reverty a&nbsp;opravy. <code>/pm ship</code></p></div>
     </div>
   </div>
 </section>
@@ -571,7 +573,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <p>Čtyři věci, které se změní.</p>
   </div>
   <div class="gains">
-    <div><h3>Bez překvapení na konci</h3><p>Bezpečnost, právo a&nbsp;provoz podepisují během cesty. Jejich podmínky se propíšou do textu PR, takže se nečeká na pozdní veto.</p></div>
+    <div><h3>Bez překvapení na konci</h3><p>Bezpečnost, právo a&nbsp;provoz podepisují během cesty. Jejich podmínky se propíšou do textu PR, takže nasazení nečeká na pozdní veto.</p></div>
     <div><h3>Spory se řeší kliknutím</h3><p>Tým porovnává tři běžící varianty, ne tři výklady jednoho dokumentu. Feedback míří na konkrétní obrazovku.</p></div>
     <div><h3>Méně lidí na schůzkách</h3><p>Jádro tvoří 3–4 lidé. Decider přijde na Kickoff a&nbsp;Rozhodnutí, bezpečnost a&nbsp;provoz na okna po 20 minutách.</p></div>
     <div><h3>Vedení dostane jednu stránku</h3><p>Rozhodnutí, náklad, skóre kvality, rizika a&nbsp;podpisy na jedné stránce. Přehled všech projektů jedním příkazem.</p></div>
@@ -664,8 +666,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <div class="tier">
       <span class="n">01</span>
       <h3>Začněte sami</h3>
-      <p>Návod, nástroj a&nbsp;šablony jsou na GitHubu pod licencí MIT. Stačí jeden vývojář a&nbsp;Decider s&nbsp;mandátem. Šéfovi pošlete <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">stránku pro Decidera</a>.</p>
-      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Spustit první pilot</a>
+      <p>Návod, nástroj a&nbsp;šablony jsou na GitHubu pod licencí MIT. Stačí malá skupina: produkt, design, vývoj a&nbsp;Decider s&nbsp;mandátem. Šéfovi pošlete <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">stránku pro Decidera</a>.</p>
+      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Začít ukázkou</a>
     </div>
     <div class="tier" data-want="call">
       <span class="n">02</span>
@@ -714,6 +716,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   </div>
   <div class="faq">
     <details><summary>Čím se to liší od design sprintu nebo hackathonu?</summary><p>Výstupem je běžící kód ve vašem repozitáři a&nbsp;u&nbsp;společných sessions sedí i&nbsp;bezpečnost, právo a&nbsp;provoz. Nástroj vede podpisy oken, automatické kontroly a&nbsp;předání vítězné varianty do vývoje jako pull request.</p></details>
+    <details><summary>Proč ne jeden šikovný vývojář s&nbsp;AI?</summary><p>Sám narazí na hranici svého oddělení a&nbsp;jeho výsledek pak čeká na schválení ostatních. V&nbsp;malé skupině se zástupci všech kroků se připomínkuje a&nbsp;podepisuje během práce, takže se nasazení o&nbsp;pozdní schvalování nezdrží.</p></details>
     <details><summary>Musíme používat Claude Code?</summary><p>Ne. Příkaz <code>pflanzer</code> funguje z&nbsp;terminálu, od <code>pflanzer start</code> až po Ship. Claude Code přidá jediný vstupní příkaz <code>/pm</code> a&nbsp;AI buildera.</p></details>
     <details><summary>Co když nemáme bezpečáka, designéra nebo člověka z&nbsp;provozu?</summary><p>Chybějící roli může zastoupit AI návrhem. Okno vždy podepisuje člověk a&nbsp;AI návrh jeho podpis nikdy nepřepíše. Decider a&nbsp;vývojář jsou vždy lidé.</p></details>
     <details><summary>Co když bezpečnost stejně řekne ne?</summary><p>Řekne to v&nbsp;okně během cesty, ne po týdnech nad hotovou věcí. Podmínky z&nbsp;podpisu se propíšou do textu PR. Přebít chybějící podpis může jen Decider, vědomě a&nbsp;s&nbsp;důvodem v&nbsp;decision logu.</p></details>
@@ -728,8 +731,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="start">
     <div>
       <h2 id="start-h">Všichni u&nbsp;stolu. Kód v&nbsp;produkci.</h2>
-      <p class="muted">Začněte prvním pilotem. Instalace jednou na stroj, pak v&nbsp;repozitáři projektu <code>/pm</code>, nebo bez Claude Code <code>pflanzer start</code>.</p>
-      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Spustit první pilot</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Zdrojový kód na GitHubu</a></div>
+      <p class="muted">Začněte ukázkou: malá skupina postaví tři varianty za jedno odpoledne a&nbsp;nic nejde do produkce. Pilot přijde potom. Instalace jednou na stroj, pak v&nbsp;repozitáři projektu <code>/pm</code>, nebo bez Claude Code <code>pflanzer start</code>.</p>
+      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Začít ukázkou</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Zdrojový kód na GitHubu</a></div>
       <p class="alt">Raději s&nbsp;průvodcem? <a href="#chci" data-goatcounter-click="cta-start-pilot">Domluvte si 30 minut</a>.</p>
     </div>
     <div class="term">

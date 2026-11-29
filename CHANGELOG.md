@@ -20,6 +20,8 @@ a toolu jsou společné.
   `00-lean-pflanzer.md` a `01-filozofie`: práce s AI zrychlí firmu jen
   v malé skupině se zástupci celého procesu. ADR-0029 upřesněno: i ukázku
   dělá skupina, ne vývojář sám.
+- **Web:** první výzva je ukázka, ne pilot; nová otázka „Proč ne jeden
+  šikovný vývojář s AI?“; popis retra odpovídá ADR-0028 (7 jazyků).
 - **Nasazení po stupních (ADR-0029):** ukázka za půl dne, pilot, další
   piloty, každý stupeň s podmínkou přechodu. `/pm` v repu bez projektu
   nabízí jako první ukázku. Každé nové ADR říká, od kterého stupně platí.
@@ -33,6 +35,11 @@ a toolu jsou společné.
   `pflanzer retro instability` (reverty a opravy na T+7 / T+30),
   `retro measure --pr-url` nově měří tři úseky: Go → PR, PR → první
   review, první review → merge.
+- `pflanzer report summary` má oddíl „Zastoupení cesty“: kdo ze šesti kroků
+  má jméno, kdo dal feedback, kdo podepsal a kde zastupuje AI. U podpisů
+  ukazuje čekání od Buildu (bezpečnost, právo) nebo od Go (provoz).
+- `pflanzer decide prep` upozorní, když některý zástupce nedal feedback.
+  Kickoff ukázky upozorní, když produkt nebo design zastupuje AI.
 - `pflanzer decide prep`: nejsilnější argument pro a proti ke každé
   variantě, bez doporučení vítěze; `decide … --ai-input`, `--ai-deviation`.
 - Kickoff spec: pole `reviewer` (reviewer vítěze). SHIP.md: rozsah diffu

@@ -12,6 +12,7 @@ Funguje v každé fázi: před Go ukáže stav a co chybí.
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -146,8 +147,53 @@ def _gate_info(rows: list[dict[str, str]], target: int | None) -> dict[str, Any]
             "sentence": gates_summary_line(score, rows, target=target)}
 
 
-def _signatures(slug: str) -> list[dict[str, str]]:
-    out = []
+BUILD_WAIT_WINDOWS = ("bezpecnost", "pravo", "bezpecnost-provoz")   # čekají na zapsaný Build
+GO_WAIT_WINDOWS = ("provoz",)                                       # čeká na rozhodnutí Go
+
+
+def _signed_at_by_window(slug: str) -> dict[str, Any]:
+    """Okno -> čas podpisu (`signed_at` z `list_checkpoints`); při chybě prázdné."""
+    try:
+        from tool.cli.checkpoint import list_checkpoints
+        return {r["window"]: r.get("signed_at") for r in list_checkpoints(slug)}
+    except Exception:  # noqa: BLE001 — poradní údaj nesmí shodit report
+        return {}
+
+
+def _build_recorded_at(conn: Any, slug: str) -> Any:
+    """Čas posledního zápisu Buildu (`pflanzer record` -> audit `session_1.persist`); None když chybí."""
+    for ts, raw in conn.execute(
+            "SELECT ts, payload_json FROM audit_log WHERE action = 'session_1.persist' "
+            "ORDER BY id DESC").fetchall():
+        try:
+            if json.loads(raw or "{}").get("slug") == slug:
+                return ts
+        except (ValueError, TypeError, AttributeError):
+            continue
+    return None
+
+
+def signature_wait_h(signed_at: Any, reference: Any) -> float | None:
+    """Hodiny od referenčního okamžiku do podpisu (0, když podepsáno dřív); None bez obou časů."""
+    from tool.cli._compat import parse_aware
+    a, b = parse_aware(signed_at), parse_aware(reference)
+    if not a or not b:
+        return None
+    return round(max(0.0, (a - b).total_seconds() / 3600), 1)
+
+
+def _wait_text(hours: float | None, anchor: str) -> str:
+    """`(2 h po Buildu)` / `(3 dny po Go)`; do 48 h hodiny, jinak dny; bez údaje prázdné."""
+    if hours is None:
+        return ""
+    if hours < 48:
+        return f"({int(round(hours))} h po {anchor})"
+    return f"({count(int(hours // 24), 'den', 'dny', 'dní')} po {anchor})"
+
+
+def _signatures(slug: str, build_at: Any = None, go_at: Any = None) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    signed_at = _signed_at_by_window(slug)
     for r in checkpoint_rows(slug):
         label = WINDOW_LABELS.get(r.get("window") or "", (r.get("window") or "?").capitalize())
         who = (r.get("signed_by") or "").strip()
@@ -164,8 +210,82 @@ def _signatures(slug: str) -> list[dict[str, str]]:
             text = f"{label}: AI návrh" + (f" ({agent})" if agent else "") + ", čeká na člověka"
         else:
             text = f"{label}: zatím nepodepsáno"
-        out.append({"window": r.get("window") or "", "text": text, "state": str(state or "")})
+        win = r.get("window") or ""
+        wait: float | None = None
+        suffix = ""
+        if state == "ok" and signed_at.get(win):
+            if win in BUILD_WAIT_WINDOWS:
+                wait, suffix = signature_wait_h(signed_at[win], build_at), "Buildu"
+            elif win in GO_WAIT_WINDOWS:
+                wait, suffix = signature_wait_h(signed_at[win], go_at), "Go"
+        out.append({"window": win, "text": text, "state": str(state or ""),
+                    "signature_wait_h": wait,
+                    "wait_text": _wait_text(wait, suffix) if suffix else ""})
     return out
+
+
+def path_coverage(conn: Any, pid: int, slug: str, sigs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Zastoupení šesti kroků cesty: jméno, feedback, podpis okna, AI náhrada."""
+    from tool.cli.charter import is_ai_owner, owner_display
+    from tool.cli.checkpoint import MERGED, WINDOW_STEP
+    from tool.cli.feedback_pull import silent_reps
+    from tool.cli.status import PATH_STEPS
+    from tool.cli.triage import path_owners
+
+    owners = path_owners(conn, pid)
+    fb = [{"submitted_by": r[0], "department": r[1]} for r in conn.execute(
+        "SELECT f.submitted_by, f.department FROM feedback f JOIN variants v ON v.id = f.variant_id "
+        "JOIN sessions s ON s.id = v.session_id WHERE s.project_id = ?", (pid,)).fetchall()]
+    silent = {x["step"] for x in silent_reps(conn, pid, fb)}
+    window_state: dict[str, str] = {}       # krok -> stav okna (jen když okno existuje)
+    for r in checkpoint_rows(slug):
+        w = r.get("window") or ""
+        for step in (("bezpecnost", "provoz") if w == MERGED else (WINDOW_STEP.get(w),)):
+            if step and window_state.get(step) != "ok":
+                window_state[step] = str(r.get("state") or "")
+    steps = []
+    for key, label in PATH_STEPS:
+        raw = owners.get(key, "").strip()
+        ai = is_ai_owner(raw)
+        steps.append({
+            "step": key, "label": label, "name": owner_display(raw, key) if raw else None,
+            "ai": ai,
+            # feedback se sleduje u lidských zástupců kroků; Byznys (Decider) a AI ne
+            "feedback": (None if not raw or key == "byznys" or ai else key not in silent),
+            "signed": (window_state[key] == "ok") if key in window_state else None,
+        })
+    return {"steps": steps, "named": sum(1 for x in steps if x["name"]), "total": len(steps),
+            "ai": sum(1 for x in steps if x["ai"]),
+            "feedback_given": sum(1 for x in steps if x["feedback"] is True and not x["ai"]),
+            "feedback_tracked": sum(1 for x in steps if x["feedback"] is not None and not x["ai"]),
+            "has_owners": bool(owners)}
+
+
+def _coverage_lines(cov: dict[str, Any]) -> list[str]:
+    if not cov["has_owners"]:
+        return ["Kroky cesty nejsou v zadání vyplněné."]
+    parts = [f"{cov['named']} ze {cov['total']} kroků má jméno"]
+    if cov["feedback_tracked"]:
+        parts.append(f"feedback dalo {cov['feedback_given']} z {cov['feedback_tracked']} "
+                     "lidských zástupců")
+    if cov["ai"]:
+        parts.append(f"AI zastupuje {count(cov['ai'], 'krok', 'kroky', 'kroků')}")
+    items = []
+    for x in cov["steps"]:
+        if not x["name"]:
+            items.append(f"{x['label']} — bez jména —")
+            continue
+        tags = []
+        if x["feedback"] is True:
+            tags.append("feedback")
+        elif x["feedback"] is False:
+            tags.append("bez feedbacku")
+        if x["signed"] is True:
+            tags.append("podpis")
+        elif x["signed"] is False:
+            tags.append("bez podpisu")
+        items.append(f"{x['label']} {x['name']}" + (f" ({', '.join(tags)})" if tags else ""))
+    return [", ".join(parts) + ".", " · ".join(items)]
 
 
 # --------------------------------------------------------------------------
@@ -197,8 +317,12 @@ def collect(slug: str) -> dict[str, Any]:
         overridden = overridden_criticals(conn, pid)
         gates = _gate_info(_gate_rows(conn, pid, winner), p.get("production_readiness_target"))
         n_people = p.get("capacity_person_days")
+        build_at = _build_recorded_at(conn, slug)
+        go_at = sess[2] if decided and sess[0] == "go" else None
     conds = [c for c in signature_conditions(slug) if c.get("state") != "waived"]
-    sigs = _signatures(slug)
+    sigs = _signatures(slug, build_at, go_at)
+    with transaction() as conn:
+        coverage = path_coverage(conn, pid, slug, sigs)
     killed = p["status"] == "killed"
     lessons = retro.lessons(slug) if killed else []
 
@@ -263,7 +387,7 @@ def collect(slug: str) -> dict[str, Any]:
         "open_feedback": open_feedback_digest(all_crit, all_remarks, winner),
         "risk_counts": {"critical": len(crit), "important": len(high), "overridden": len(overridden),
                         "conditions": len(conds), "unverified_gates": len(gates["unverified"])},
-        "signatures": sigs, "outcome": nums, "lessons": [x["text"] for x in lessons],
+        "signatures": sigs, "path_coverage": coverage, "outcome": nums, "lessons": [x["text"] for x in lessons],
         "next_step": nxt,
     }
 
@@ -310,8 +434,11 @@ def render_summary_md(data: dict[str, Any]) -> str:
     out += [f"- {r}" for r in data["risks"]] or ["- Žádné otevřené riziko."]
     out += ["", "## Otevřené připomínky", ""]
     out += open_feedback_lines(data["open_feedback"], data["slug"])
+    if "path_coverage" in data:
+        out += ["", "## Zastoupení cesty"] + _coverage_lines(data["path_coverage"])
     out += ["", "## Kdo podepsal"]
-    out.append(" · ".join(s["text"] for s in data["signatures"]) or "Okna zatím nikdo nepodepsal.")
+    out.append(" · ".join((s["text"] + (" " + s["wait_text"] if s.get("wait_text") else ""))
+                          for s in data["signatures"]) or "Okna zatím nikdo nepodepsal.")
     out += ["", "## Výsledek po nasazení"]
     o = data["outcome"]
     if data["status"] == "killed":

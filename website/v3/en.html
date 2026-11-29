@@ -44,6 +44,8 @@
       "mainEntity": [
         {"@type": "Question", "name": "How is Pflanzer Method different from a design sprint or a hackathon?",
          "acceptedAnswer": {"@type": "Answer", "text": "The output is running code in your repository, and security, legal and operations sit in the shared sessions too. The tool handles window sign-offs, automated checks and the handoff of the winning variant to development as a pull request."}},
+        {"@type": "Question", "name": "Why not one skilled developer with AI?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Alone, they hit the boundary of their own department, and the result then waits for everyone else’s approval. In a small group with a representative of every step, people comment and sign off during the work, so late approvals do not hold up the release."}},
         {"@type": "Question", "name": "Do we have to use Claude Code?",
          "acceptedAnswer": {"@type": "Answer", "text": "No. The pflanzer command works from the terminal, from Kickoff with pflanzer start through to Ship. Claude Code adds a single entry command, /pm, and the AI builder."}},
         {"@type": "Question", "name": "What if we have no security person, designer or ops person?",
@@ -404,13 +406,13 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="hero-row">
     <p class="lead">Pflanzer Method is an open source method and tool for AI development in companies. It seats business, product, design, development, security and operations in shared sessions. In a three-hour Build, AI produces three running variants. You decide on Go, Iterate or Kill within a week, and the winner goes to development as a pull request, with sign-offs.</p>
     <div class="ctas">
-      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Start your first pilot</a>
+      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Start with a demo</a>
       <a class="btn ghost" href="#pilot" data-goatcounter-click="cta-hero-pilot">Discuss a pilot</a>
     </div>
   </div>
   <ul class="proof" aria-label="Facts about the method">
     <li>Open source, MIT license</li>
-    <li>955 automated tests</li>
+    <li>968 automated tests</li>
     <li><a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md">Comparison of 13 AI development methods</a></li>
   </ul>
 </div>
@@ -533,7 +535,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
       <div class="step" data-n="2"><span class="when">Build, 3 h</span><h3>Three running variants</h3><p>AI builds variants A, B and C in your repository. The core sits at one screen. <code>/pm build</code></p></div>
       <div class="step" data-n="3"><span class="when">Feedback round, 3–5 days</span><h3>Representatives click and write</h3><p>One address, password sent separately. Everyone writes what works and what doesn't, right on the screen. <code>pflanzer share</code></p></div>
       <div class="step" data-n="4"><span class="when">Decision, 60–90 min</span><h3>Decisions are made on running code</h3><p>The Decider says Go, Iterate or Kill and votes last. Kill is a valid outcome. <code>/pm decide</code></p></div>
-      <div class="step" data-n="5"><span class="when">Ship, 1–2 days</span><h3>To production, signed off</h3><p>The winner passes the automated checks. The brief, security and operations are signed off along the way, and their conditions are in the PR text. After 30 days, the retro measures how much code stayed in production. <code>/pm ship</code></p></div>
+      <div class="step" data-n="5"><span class="when">Ship, 1–2 days</span><h3>To production, signed off</h3><p>The winner passes the automated checks. The brief, security and operations are signed off along the way, and their conditions are in the PR text. After release, the retro compares delivery time with the state before the pilot and counts reverts and fixes. <code>/pm ship</code></p></div>
     </div>
   </div>
 </section>
@@ -571,7 +573,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <p>Four things that change.</p>
   </div>
   <div class="gains">
-    <div><h3>No surprises at the end</h3><p>Security, legal and operations sign off along the way. Their conditions are written into the PR text, so nobody waits for a late veto.</p></div>
+    <div><h3>No surprises at the end</h3><p>Security, legal and operations sign off along the way. Their conditions are written into the PR text, so the release does not wait for a late veto.</p></div>
     <div><h3>Disputes get settled with a click</h3><p>The team compares three running variants, not three readings of one document. Feedback points at a specific screen.</p></div>
     <div><h3>Fewer people in meetings</h3><p>The core is 3–4 people. The Decider joins the Kickoff and the Decision, security and operations join 20-minute windows.</p></div>
     <div><h3>Leadership gets one page</h3><p>Decision, cost, quality score, risks and sign-offs on one page. An overview of all projects with one command.</p></div>
@@ -664,8 +666,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <div class="tier">
       <span class="n">01</span>
       <h3>Start on your own</h3>
-      <p>The guide, the tool and the templates are on GitHub under the MIT license. One developer and a Decider with a mandate are enough. Send your boss <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">the page for the Decider</a>.</p>
-      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Start your first pilot</a>
+      <p>The guide, the tool and the templates are on GitHub under the MIT license. A small group is enough: product, design, development and a Decider with a mandate. Send your boss <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">the page for the Decider</a>.</p>
+      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Start with a demo</a>
     </div>
     <div class="tier" data-want="call">
       <span class="n">02</span>
@@ -714,6 +716,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   </div>
   <div class="faq">
     <details><summary>How is it different from a design sprint or a hackathon?</summary><p>The output is running code in your repository, and security, legal and operations sit in the shared sessions too. The tool handles window sign-offs, automated checks and the handoff of the winning variant to development as a pull request.</p></details>
+    <details><summary>Why not one skilled developer with AI?</summary><p>Alone, they hit the boundary of their own department, and the result then waits for everyone else’s approval. In a small group with a representative of every step, people comment and sign off during the work, so late approvals do not hold up the release.</p></details>
     <details><summary>Do we have to use Claude Code?</summary><p>No. The <code>pflanzer</code> command works from the terminal, from <code>pflanzer start</code> through to Ship. Claude Code adds a single entry command, <code>/pm</code>, and the AI builder.</p></details>
     <details><summary>What if we have no security person, designer or ops person?</summary><p>AI can stand in for a missing role with a draft. A human always signs the window, and an AI draft never overrides that signature. The Decider and the developer are always human.</p></details>
     <details><summary>What if security says no anyway?</summary><p>Then it says so in a window along the way, not weeks later over a finished product. The conditions from the sign-off are written into the PR text. Only the Decider can override a missing sign-off, knowingly and with a reason in the decision log.</p></details>
@@ -728,8 +731,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="start">
     <div>
       <h2 id="start-h">Everyone at the table. Code in production.</h2>
-      <p class="muted">Start with a first pilot. Install once per machine, then run <code>/pm</code> in the project repository, or <code>pflanzer start</code> without Claude Code.</p>
-      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Start your first pilot</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Source code on GitHub</a></div>
+      <p class="muted">Start with a demo: a small group builds three variants in one afternoon and nothing goes to production. The pilot comes after. Install once per machine, then run <code>/pm</code> in the project repository, or <code>pflanzer start</code> without Claude Code.</p>
+      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Start with a demo</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Source code on GitHub</a></div>
       <p class="alt">Prefer a guide? <a href="#chci" data-goatcounter-click="cta-start-pilot">Book 30 minutes</a>.</p>
     </div>
     <div class="term">
