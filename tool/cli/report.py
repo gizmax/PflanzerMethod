@@ -251,7 +251,7 @@ def path_coverage(conn: Any, pid: int, slug: str, sigs: list[dict[str, Any]]) ->
             "step": key, "label": label, "name": owner_display(raw, key) if raw else None,
             "ai": ai,
             # feedback se sleduje u lidských zástupců kroků; Byznys (Decider) a AI ne
-            "feedback": (None if not raw or key == "byznys" else False if ai else key not in silent),
+            "feedback": (None if not raw or key == "byznys" or ai else key not in silent),
             "signed": (window_state[key] == "ok") if key in window_state else None,
         })
     return {"steps": steps, "named": sum(1 for x in steps if x["name"]), "total": len(steps),

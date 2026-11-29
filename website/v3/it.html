@@ -44,6 +44,8 @@
       "mainEntity": [
         {"@type": "Question", "name": "In che cosa Pflanzer Method si differenzia da un design sprint o da un hackathon?",
          "acceptedAnswer": {"@type": "Answer", "text": "Il risultato è codice funzionante nel vostro repository e alle sessioni comuni siedono anche sicurezza, legale e operations. Lo strumento gestisce le firme delle finestre, i controlli automatici e il passaggio della variante vincente allo sviluppo come pull request."}},
+        {"@type": "Question", "name": "Perché non un bravo sviluppatore con l’IA?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Da solo si ferma al confine del proprio reparto e il suo risultato resta in attesa dell’approvazione di tutti gli altri. In un piccolo gruppo con i rappresentanti di tutti i passaggi si commenta e si firma durante il lavoro, quindi le approvazioni tardive non rallentano il rilascio."}},
         {"@type": "Question", "name": "Dobbiamo usare Claude Code?",
          "acceptedAnswer": {"@type": "Answer", "text": "No. Il comando pflanzer funziona dal terminale, dal Kickoff con pflanzer start fino allo Ship. Claude Code aggiunge l’unico comando d’ingresso /pm e il builder IA."}},
         {"@type": "Question", "name": "E se non abbiamo una persona della sicurezza, un designer o un referente delle operations?",
@@ -404,13 +406,13 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="hero-row">
     <p class="lead">Pflanzer Method è un metodo e uno strumento open source per lo sviluppo con IA in azienda. Porta alle stesse sessioni business, prodotto, design, sviluppo, sicurezza e operations. Nel Build di tre ore l’IA costruisce tre varianti funzionanti, su Go, Iterate o Kill si decide entro una settimana e la variante vincente passa allo sviluppo come pull request, con le firme.</p>
     <div class="ctas">
-      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Partire con il primo pilot</a>
+      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Partire da una demo</a>
       <a class="btn ghost" href="#pilot" data-goatcounter-click="cta-hero-pilot">Parliamo del pilot</a>
     </div>
   </div>
   <ul class="proof" aria-label="Fatti sul metodo">
     <li>Open source, licenza MIT</li>
-    <li>955 test automatici</li>
+    <li>968 test automatici</li>
     <li><a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md">Confronto di 13 metodi di sviluppo con IA</a></li>
   </ul>
 </div>
@@ -533,7 +535,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
       <div class="step" data-n="2"><span class="when">Build, 3 h</span><h3>Tre varianti funzionanti</h3><p>L’IA costruisce le varianti A, B e C nel repository aziendale. Il nucleo siede davanti a un unico schermo. <code>/pm build</code></p></div>
       <div class="step" data-n="3"><span class="when">Raccolta feedback, 3–5 giorni</span><h3>I rappresentanti cliccano e scrivono</h3><p>Un solo indirizzo, password a parte. Ognuno scrive cosa funziona e cosa no, direttamente sulla schermata. <code>pflanzer share</code></p></div>
       <div class="step" data-n="4"><span class="when">Decisione, 60–90 min</span><h3>Si decide sul codice funzionante</h3><p>Il Decider dice Go, Iterate o Kill e vota per ultimo. Kill è un esito valido. <code>/pm decide</code></p></div>
-      <div class="step" data-n="5"><span class="when">Ship, 1–2 giorni</span><h3>In produzione, con le firme</h3><p>La variante vincente supera i controlli automatici. Brief, sicurezza e operations sono firmati lungo il percorso e le loro condizioni sono nel testo della PR. Dopo 30 giorni la retro misura quanto codice è rimasto in produzione. <code>/pm ship</code></p></div>
+      <div class="step" data-n="5"><span class="when">Ship, 1–2 giorni</span><h3>In produzione, con le firme</h3><p>La variante vincente supera i controlli automatici. Brief, sicurezza e operations sono firmati lungo il percorso e le loro condizioni sono nel testo della PR. Dopo il rilascio la retro confronta i tempi di consegna con quelli precedenti al pilot e conta revert e correzioni. <code>/pm ship</code></p></div>
     </div>
   </div>
 </section>
@@ -571,7 +573,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <p>Quattro cose che cambiano.</p>
   </div>
   <div class="gains">
-    <div><h3>Nessuna sorpresa alla fine</h3><p>Sicurezza, legale e operations firmano lungo il percorso. Le loro condizioni confluiscono nel testo della PR, quindi non si attende un veto tardivo.</p></div>
+    <div><h3>Nessuna sorpresa alla fine</h3><p>Sicurezza, legale e operations firmano lungo il percorso. Le loro condizioni confluiscono nel testo della PR, quindi il rilascio non attende un veto tardivo.</p></div>
     <div><h3>Le dispute si chiudono con un clic</h3><p>Il team confronta tre varianti funzionanti, non tre interpretazioni dello stesso documento. Il feedback punta a una schermata concreta.</p></div>
     <div><h3>Meno persone alle riunioni</h3><p>Il nucleo è di 3–4 persone. Il Decider partecipa a Kickoff e Decisione, sicurezza e operations alle finestre da 20 minuti.</p></div>
     <div><h3>Il management riceve una pagina</h3><p>Decisione, costo, punteggio di qualità, rischi e firme su una sola pagina. Il quadro di tutti i progetti con un solo comando.</p></div>
@@ -664,8 +666,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <div class="tier">
       <span class="n">01</span>
       <h3>Partire da soli</h3>
-      <p>Guida, strumento e modelli sono su GitHub con licenza MIT. Bastano uno sviluppatore e un Decider con mandato. Al vostro capo inviate <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">la pagina per il Decider</a>.</p>
-      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Partire con il primo pilot</a>
+      <p>Guida, strumento e modelli sono su GitHub con licenza MIT. Basta un piccolo gruppo: prodotto, design, sviluppo e un Decider con mandato. Al vostro capo inviate <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">la pagina per il Decider</a>.</p>
+      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Partire da una demo</a>
     </div>
     <div class="tier" data-want="call">
       <span class="n">02</span>
@@ -714,6 +716,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   </div>
   <div class="faq">
     <details><summary>In che cosa si differenzia da un design sprint o da un hackathon?</summary><p>Il risultato è codice funzionante nel vostro repository e alle sessioni comuni siedono anche sicurezza, legale e operations. Lo strumento gestisce le firme delle finestre, i controlli automatici e il passaggio della variante vincente allo sviluppo come pull request.</p></details>
+    <details><summary>Perché non un bravo sviluppatore con l’IA?</summary><p>Da solo si ferma al confine del proprio reparto e il suo risultato resta in attesa dell’approvazione di tutti gli altri. In un piccolo gruppo con i rappresentanti di tutti i passaggi si commenta e si firma durante il lavoro, quindi le approvazioni tardive non rallentano il rilascio.</p></details>
     <details><summary>Dobbiamo usare Claude Code?</summary><p>No. Il comando <code>pflanzer</code> funziona dal terminale, da <code>pflanzer start</code> fino allo Ship. Claude Code aggiunge l’unico comando d’ingresso <code>/pm</code> e il builder IA.</p></details>
     <details><summary>E se non abbiamo una persona della sicurezza, un designer o un referente delle operations?</summary><p>Il ruolo mancante può essere coperto da una proposta dell’IA. La finestra la firma sempre una persona e la proposta dell’IA non sostituisce mai la sua firma. Decider e sviluppatore sono sempre persone.</p></details>
     <details><summary>E se la sicurezza dice comunque di no?</summary><p>Lo dice nella finestra, durante il percorso, non dopo settimane su un prodotto finito. Le condizioni della firma confluiscono nel testo della PR. Una firma mancante può essere superata solo dal Decider, in modo consapevole e con la motivazione nel decision log.</p></details>
@@ -728,8 +731,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="start">
     <div>
       <h2 id="start-h">Tutti al tavolo. Codice in produzione.</h2>
-      <p class="muted">Si parte dal primo pilot. Installazione una tantum per macchina, poi nel repository del progetto <code>/pm</code>, oppure senza Claude Code <code>pflanzer start</code>.</p>
-      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Partire con il primo pilot</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Codice sorgente su GitHub</a></div>
+      <p class="muted">Si parte da una demo: un piccolo gruppo costruisce tre varianti in un pomeriggio e nulla va in produzione. Il pilot viene dopo. Installazione una tantum per macchina, poi nel repository del progetto <code>/pm</code>, oppure senza Claude Code <code>pflanzer start</code>.</p>
+      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Partire da una demo</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Codice sorgente su GitHub</a></div>
       <p class="alt">Preferite una guida? <a href="#chci" data-goatcounter-click="cta-start-pilot">Fissate 30 minuti</a>.</p>
     </div>
     <div class="term">

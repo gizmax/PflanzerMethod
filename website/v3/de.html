@@ -44,6 +44,8 @@
       "mainEntity": [
         {"@type": "Question", "name": "Wie unterscheidet sich Pflanzer Method von einem Design Sprint oder Hackathon?",
          "acceptedAnswer": {"@type": "Answer", "text": "Das Ergebnis ist laufender Code in Ihrem Repository, und bei den gemeinsamen Sessions sitzen auch Sicherheit, Recht und Betrieb. Das Tool führt die Unterschriften der Fenster, die automatischen Prüfungen und die Übergabe der Gewinnervariante in die Entwicklung als Pull Request."}},
+        {"@type": "Question", "name": "Warum nicht ein guter Entwickler mit KI?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Allein stößt er an die Grenze seiner Abteilung, und das Ergebnis wartet dann auf die Freigabe aller anderen. In einer kleinen Gruppe mit Vertretern aller Schritte wird während der Arbeit kommentiert und unterschrieben, sodass späte Freigaben das Release nicht aufhalten."}},
         {"@type": "Question", "name": "Müssen wir Claude Code verwenden?",
          "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Befehl pflanzer funktioniert im Terminal, vom Kickoff über pflanzer start bis zum Ship. Claude Code ergänzt den einzigen Einstiegsbefehl /pm und den KI-Builder."}},
         {"@type": "Question", "name": "Was, wenn wir keinen Sicherheitsexperten, Designer oder Betriebsverantwortlichen haben?",
@@ -404,13 +406,13 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="hero-row">
     <p class="lead">Pflanzer Method ist eine Open-Source-Methode mit Tool für KI-Entwicklung im Unternehmen. Sie holt Business, Produkt, Design, Entwicklung, Sicherheit und Betrieb von Anfang an in gemeinsame Sessions. Während des dreistündigen Builds baut die KI drei lauffähige Varianten, binnen einer Woche entscheiden Sie über Go, Iterate oder Kill, und die Gewinnervariante geht mit Unterschriften als Pull Request in die Entwicklung.</p>
     <div class="ctas">
-      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Ersten Pilot starten</a>
+      <a class="btn primary" href="#start" data-goatcounter-click="cta-hero-start">Mit einer Demo starten</a>
       <a class="btn ghost" href="#pilot" data-goatcounter-click="cta-hero-pilot">Pilot besprechen</a>
     </div>
   </div>
   <ul class="proof" aria-label="Fakten zur Methode">
     <li>Open Source, MIT-Lizenz</li>
-    <li>955 automatisierte Tests</li>
+    <li>968 automatisierte Tests</li>
     <li><a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md">Vergleich von 13 Methoden der KI-Entwicklung</a></li>
   </ul>
 </div>
@@ -533,7 +535,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
       <div class="step" data-n="2"><span class="when">Build, 3 Std.</span><h3>Drei lauffähige Varianten</h3><p>Die KI baut die Varianten A, B und C in Ihrem Repository. Der Kern sitzt an einem Bildschirm. <code>/pm build</code></p></div>
       <div class="step" data-n="3"><span class="when">Feedback-Runde, 3–5 Tage</span><h3>Vertreter klicken und schreiben</h3><p>Eine Adresse, das Passwort separat. Jeder schreibt direkt am Bildschirm, was funktioniert und was nicht. <code>pflanzer share</code></p></div>
       <div class="step" data-n="4"><span class="when">Entscheidung, 60–90 Min.</span><h3>Entschieden wird über laufendem Code</h3><p>Der Decider sagt Go, Iterate oder Kill und stimmt als Letzter ab. Kill ist ein gültiges Ergebnis. <code>/pm decide</code></p></div>
-      <div class="step" data-n="5"><span class="when">Ship, 1–2 Tage</span><h3>In Produktion, mit Unterschriften</h3><p>Die Gewinnervariante durchläuft die automatischen Prüfungen. Auftrag, Sicherheit und Betrieb sind unterwegs unterschrieben, ihre Bedingungen stehen im PR-Text. Nach 30 Tagen misst das Retro, wie viel Code in Produktion geblieben ist. <code>/pm ship</code></p></div>
+      <div class="step" data-n="5"><span class="when">Ship, 1–2 Tage</span><h3>In Produktion, mit Unterschriften</h3><p>Die Gewinnervariante durchläuft die automatischen Prüfungen. Auftrag, Sicherheit und Betrieb sind unterwegs unterschrieben, ihre Bedingungen stehen im PR-Text. Nach dem Release vergleicht das Retro die Lieferzeit mit dem Stand vor dem Pilot und zählt Reverts und Korrekturen. <code>/pm ship</code></p></div>
     </div>
   </div>
 </section>
@@ -571,7 +573,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <p>Vier Dinge, die sich ändern.</p>
   </div>
   <div class="gains">
-    <div><h3>Keine Überraschung am Ende</h3><p>Sicherheit, Recht und Betrieb unterschreiben unterwegs. Ihre Bedingungen fließen in den PR-Text, auf ein spätes Veto muss niemand warten.</p></div>
+    <div><h3>Keine Überraschung am Ende</h3><p>Sicherheit, Recht und Betrieb unterschreiben unterwegs. Ihre Bedingungen fließen in den PR-Text, das Release wartet nicht auf ein spätes Veto.</p></div>
     <div><h3>Streit klärt ein Klick</h3><p>Das Team vergleicht drei lauffähige Varianten, nicht drei Auslegungen eines Dokuments. Feedback geht an einen konkreten Bildschirm.</p></div>
     <div><h3>Weniger Leute in Meetings</h3><p>Den Kern bilden 3–4 Personen. Der Decider kommt zum Kickoff und zur Entscheidung, Sicherheit und Betrieb zu Fenstern von je 20 Minuten.</p></div>
     <div><h3>Die Führung bekommt eine Seite</h3><p>Entscheidung, Kosten, Qualitäts-Score, Risiken und Unterschriften auf einer Seite. Die Übersicht aller Projekte mit einem Befehl.</p></div>
@@ -664,8 +666,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     <div class="tier">
       <span class="n">01</span>
       <h3>Allein starten</h3>
-      <p>Anleitung, Tool und Vorlagen liegen auf GitHub unter MIT-Lizenz. Ein Entwickler und ein Decider mit Mandat genügen. Ihrem Chef schicken Sie <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">die Seite für den Decider</a>.</p>
-      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Ersten Pilot starten</a>
+      <p>Anleitung, Tool und Vorlagen liegen auf GitHub unter MIT-Lizenz. Eine kleine Gruppe genügt: Produkt, Design, Entwicklung und ein Decider mit Mandat. Ihrem Chef schicken Sie <a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/pro-decidera.md" data-goatcounter-click="cta-pilot-decider">die Seite für den Decider</a>.</p>
+      <a class="btn ghost" href="#start" data-goatcounter-click="cta-pilot-self">Mit einer Demo starten</a>
     </div>
     <div class="tier" data-want="call">
       <span class="n">02</span>
@@ -714,6 +716,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   </div>
   <div class="faq">
     <details><summary>Wie unterscheidet sich das von einem Design Sprint oder Hackathon?</summary><p>Das Ergebnis ist laufender Code in Ihrem Repository, und bei den gemeinsamen Sessions sitzen auch Sicherheit, Recht und Betrieb. Das Tool führt die Unterschriften der Fenster, die automatischen Prüfungen und die Übergabe der Gewinnervariante in die Entwicklung als Pull Request.</p></details>
+    <details><summary>Warum nicht ein guter Entwickler mit KI?</summary><p>Allein stößt er an die Grenze seiner Abteilung, und das Ergebnis wartet dann auf die Freigabe aller anderen. In einer kleinen Gruppe mit Vertretern aller Schritte wird während der Arbeit kommentiert und unterschrieben, sodass späte Freigaben das Release nicht aufhalten.</p></details>
     <details><summary>Müssen wir Claude Code verwenden?</summary><p>Nein. Der Befehl <code>pflanzer</code> funktioniert im Terminal, von <code>pflanzer start</code> bis Ship. Claude Code ergänzt den einzigen Einstiegsbefehl <code>/pm</code> und den KI-Builder.</p></details>
     <details><summary>Was, wenn wir keinen Sicherheitsexperten, Designer oder Betriebsverantwortlichen haben?</summary><p>Eine fehlende Rolle kann die KI mit einem Entwurf vertreten. Das Fenster unterschreibt immer ein Mensch, und ein KI-Entwurf überschreibt seine Unterschrift nie. Decider und Entwickler sind immer Menschen.</p></details>
     <details><summary>Was, wenn die Sicherheit trotzdem Nein sagt?</summary><p>Das kommt im Fenster unterwegs, nicht nach Wochen am fertigen Ergebnis. Die Bedingungen aus der Unterschrift fließen in den PR-Text. Eine fehlende Unterschrift kann nur der Decider übergehen, bewusst und mit Begründung im Decision Log.</p></details>
@@ -728,8 +731,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="start">
     <div>
       <h2 id="start-h">Alle am Tisch. Code in Produktion.</h2>
-      <p class="muted">Beginnen Sie mit dem ersten Pilot. Einmal pro Rechner installieren, dann im Projekt-Repository <code>/pm</code> oder ohne Claude Code <code>pflanzer start</code>.</p>
-      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Ersten Pilot starten</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Quellcode auf GitHub</a></div>
+      <p class="muted">Beginnen Sie mit einer Demo: Eine kleine Gruppe baut an einem Nachmittag drei Varianten, nichts geht in Produktion. Der Pilot folgt danach. Einmal pro Rechner installieren, dann im Projekt-Repository <code>/pm</code> oder ohne Claude Code <code>pflanzer start</code>.</p>
+      <div class="ctas"><a class="btn primary" href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/zacni.md" data-goatcounter-click="cta-start-guide">Mit einer Demo starten</a><a class="btn ghost" href="https://github.com/gizmax/PflanzerMethod" data-goatcounter-click="cta-start-github">Quellcode auf GitHub</a></div>
       <p class="alt">Lieber mit Begleitung? <a href="#chci" data-goatcounter-click="cta-start-pilot">30 Minuten vereinbaren</a>.</p>
     </div>
     <div class="term">

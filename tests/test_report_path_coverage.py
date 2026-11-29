@@ -48,7 +48,7 @@ def test_coverage_section_order_and_content(tmp_db: Path, bare_repo: Path) -> No
     cov = data["path_coverage"]
     assert cov["named"] == 6 and cov["total"] == 6 and cov["ai"] == 1
     steps = {s["step"]: s for s in cov["steps"]}
-    assert steps["design"]["ai"] is True and steps["design"]["feedback"] is False
+    assert steps["design"]["ai"] is True and steps["design"]["feedback"] is None
     assert steps["byznys"]["feedback"] is None
     assert steps["produkt"]["feedback"] is False          # zatím mlčí
     md = report.render_summary_md(data)
