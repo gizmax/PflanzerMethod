@@ -37,6 +37,20 @@ ho v omezené míře zastoupit AI, ale podepisuje vždy člověk.
 mobilní appky ani projekty bez člověka, který smí říct Go i Kill.
 Test 30 sekund je na začátku [`docs/zacni.md`](docs/zacni.md).
 
+## Jak začít: tři stupně
+
+1. **Ukázka.** Malá skupina (produkt, design, vývoj, Decider na 15 minut)
+   postaví tři varianty za jedno odpoledne: `/pm live`. Nic nejde do
+   produkce, kód se zahazuje.
+2. **Pilot.** Celá cesta níže, vítěz jde jako PR s podpisy.
+3. **Další piloty.** Metodu hodnoťte až po druhém nebo třetím
+   ([ADR-0029](docs/decisions/0029-nasazeni-po-stupnich.md)).
+
+Před první stavbou řekněte **firemní standard** (`.pflanzer/STANDARD.md`):
+kód a frameworky, design, požadavky a hotový PR. Každou část dodá zástupce
+svého kroku; stačí odkaz nebo výslovné „nemáme“
+([ADR-0030](docs/decisions/0030-firemni-standard.md)).
+
 ## Quick start
 
 ```bash
@@ -45,7 +59,7 @@ cd /cesta/k/vasemu/repu && pflanzer init     # jednou na repo (vyplňte docs/INT
 git add -A docs .pflanzer tests .gitignore .claude/settings.json   # + lockfile (package-lock.json / pnpm-lock.yaml / yarn.lock) a .github, pokud existují; přesný příkaz vypíše `pflanzer doctor`
 git commit -m "chore(pflanzer): init" && git push
 pflanzer doctor          # je repo připravené? řekne i co opravit
-/pm start                # v Claude Code: Kickoff, 15 min (bez Claude Code: pflanzer start --spec kickoff.json)
+/pm                      # v Claude Code: řekne další krok; první je ukázka (/pm live), pilot /pm start (bez Claude Code: pflanzer start --spec kickoff.json)
 ```
 
 Nebo v Claude Code rovnou `/pm` — v čerstvém repu provede `init` i `doctor`
@@ -80,6 +94,7 @@ a Build do 60–90 min, **Full** je pro regulované prostředí
 - [`docs/methodology/00-lean-pflanzer.md`](docs/methodology/00-lean-pflanzer.md) — 1-pager metody
 - [`docs/governance/`](docs/governance/README.md) — vrstva pro regulované prostředí (běžný projekt ji nepotřebuje)
 - [`docs/research/srovnani-metod-2026.md`](docs/research/srovnani-metod-2026.md) — srovnání s AI-DLC, Spec Kit, Kiro a dalšími
+- [`docs/decisions/`](docs/decisions/) — rozhodnutí o metodě (ADR); poslední: nasazení po stupních (0029), firemní standard (0030)
 - [`docs/research/vylepseni-2026-11.md`](docs/research/vylepseni-2026-11.md) — co z výzkumu roku 2026 plyne pro metodu (ADR-0025 až 0028)
 - [`docs/research/vibe-coding-ve-firmach-2026.md`](docs/research/vibe-coding-ve-firmach-2026.md) — jak se ve firmách s AI skutečně staví a pět návrhů pro metodu
 - [`docs/dev.md`](docs/dev.md) — pro vývojáře toolu: builder, instalace, dev setup, hub, testy, struktura repa

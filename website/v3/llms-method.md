@@ -9,7 +9,9 @@ Pflanzer (Wiseguys). Claim: "Everyone at the table. Code in production."
 Core thesis: working with AI speeds a company up only in a small group where every step of
 the company process is represented; one person with AI stops at the boundary of their own
 department. Adoption starts with a demo (a small group builds three variants in one
-afternoon, nothing goes to production), then a pilot.
+afternoon, nothing goes to production), then a pilot. Before the first build each representative
+supplies the company standard for their step (code and frameworks, design, requirements,
+definition of a finished PR); AI builders read it and the winner's deviations are recorded.
 
 - [Pflanzer Method (English)](https://pflanzer.cz/method/en/): overview, path, outputs, FAQ.
 - [Pflanzer Method (Czech)](https://pflanzer.cz/method/): the same page in Czech. Also German, Spanish, French, Italian and Polish under https://pflanzer.cz/method/<lang>/ (de, es, fr, it, pl).

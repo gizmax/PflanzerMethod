@@ -77,6 +77,31 @@ jeho **role card** (1 strana: co do svého okna přinést, co podepisuje, kdy
 být v místnosti, na co hlasuje) — [`role-cards/README.md`](role-cards/README.md),
 pro konkrétní projekt se jmény a stupněm `pflanzer roles cards --slug <slug>`.
 
+## Vstupy před první stavbou
+
+Každý zástupce dodá standard za svůj krok jednou, na začátku, aby ho
+nemusel vymáhat připomínkami na konci (ADR-0030). `pflanzer init` založí
+`.pflanzer/STANDARD.md` se čtyřmi částmi:
+
+| Část | Kdo ji dodá | Obsah |
+|------|-------------|-------|
+| Kód a frameworky | vývoj | `docs/INTEGRATION_GUIDE.md` |
+| Design | design | manuál, knihovna komponent, tokeny, tón textů |
+| Požadavky | bezpečnost & právo, provoz, produkt | přístupnost, výkon, prohlížeče, jazyky |
+| Hotový PR | vývoj, reviewer | velikost, testy, co kontroluje review |
+
+Stačí odkaz na existující dokument; „nemáme“ je platná odpověď. AI buildeři
+standard čtou před stavbou, `pflanzer doctor` varuje na nevyplněné části
+a `SHIP.md` uvádí odchylky vítěze. Nástroj neověřuje, že kód standard
+splňuje; to hlídají brány kvality, zástupci a review.
+
+## Nasazení po stupních
+
+Firma nezačíná pilotem (ADR-0029): **ukázka** (stupeň Quick, malá skupina,
+jedno odpoledne, kód se zahazuje) → **pilot** (stupeň Lean, vítěz jako PR)
+→ **další piloty** (metoda se hodnotí až tady). Podmínky přechodu jsou
+v [`../zacni.md`](../zacni.md).
+
 ## Tři stupně jedné metody
 
 > **Autoritativní definice** (ADR-0017). Délka Buildu, rozsah kontroly
