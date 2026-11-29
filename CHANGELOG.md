@@ -23,6 +23,10 @@ a toolu jsou společné.
 - **Firemní standard (ADR-0030):** `.pflanzer/STANDARD.md` se čtyřmi
   částmi (kód, design, požadavky, hotový PR) jako vstup před první stavbou.
   Vyplňuje zástupce svého kroku; „nemáme“ je platná odpověď.
+- **Propsáno do dokumentace:** hlavní teze, tři stupně nasazení a firemní
+  standard jsou v README, `postup.md`, `00-lean`, `00-tldr`, slovníčku,
+  v kapitolách 02 a 04–09, v kartách rolí, v anglických dokumentech
+  a v příkazech `/pm`. Web má dvě nové otázky a větu o standardu.
 - **Web:** první výzva je ukázka, ne pilot; nová otázka „Proč ne jeden
   šikovný vývojář s AI?“; popis retra odpovídá ADR-0028 (7 jazyků).
 - **Nasazení po stupních (ADR-0029):** ukázka za půl dne, pilot, další

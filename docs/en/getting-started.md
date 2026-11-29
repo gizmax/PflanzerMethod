@@ -16,6 +16,23 @@ pilot. It suits a smaller piece of work with one metric. It does **not** suit
 payments, regulated banks, native mobile apps, or a project without a person
 who may say both Go and Kill. See the [30-second test](../faq.md#hodí-se-to-pro-nás) (CS).
 
+## Rollout in three levels
+
+Do not start with a pilot. Each level has its own result and a condition for
+moving on ([ADR-0029](../decisions/0029-nasazeni-po-stupnich.md) (CS)).
+
+| Level | What you do | Who, how many | Result | You move on when |
+|---|---|---|---|---|
+| 1. Demo | `/pm live "co řešíme"`, answer "demo" | core group of 3–4 people for one afternoon, Decider 15 min | three running variants and a direction | The Decider wants a pilot; you have a metric, a kill criterion and names for the 6 steps |
+| 2. Pilot | the whole path below | ~6–8 person-days, ~8 days | the winner as a PR with sign-offs | The PR is merged and you have the retro after 7 days |
+| 3. Further pilots | the same on a second and third piece of work | as the pilot | comparison with the repo baseline | judge the method only here |
+
+Even the demo is done by a small group with representatives from the whole path,
+not by a developer alone: that is why the method works. It runs in separate
+worktrees on synthetic data, without sign-offs and without access to production;
+the code is thrown away. The times are a plan, not a measurement (a whole demo
+with feedback ~5 person-days). The checklist and the windows below apply to the pilot.
+
 ## What it costs
 
 The plan from Kickoff depends on the level and the risk profile: a Lean pilot
@@ -35,6 +52,9 @@ The table and a text for your boss: [`faq.md`](../faq.md#kolik-to-stojí) (CS).
 - [ ] All windows are in the calendar (table below)
 - [ ] A preview environment for the variants, agreed with operations (or
       [`pflanzer share`](../faq.md#tunel-lan-a-preview) (CS))
+- [ ] The company standard in `.pflanzer/STANDARD.md`: code, design, requirements,
+      a finished PR; each part is filled in by its representative
+      ([how](../faq.md#firemní-standard) (CS))
 - [ ] `pflanzer doctor` reports "ready for Kickoff: yes"
 
 At most 5 people at a time. A step with no name and no permitted AI stand-in means: do not start the pilot.

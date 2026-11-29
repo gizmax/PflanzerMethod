@@ -30,6 +30,11 @@ projektů (`--repo-urls`); skeleton pro `pilot` / `production` nikdy.
 
 ## Krok 1 — Gates jen na vítěze
 
+Před `pflanzer ship` zapiš známé odchylky vítěze od firemního standardu:
+`pflanzer standard deviation add --slug <slug> --part <kod|design|pozadavky|hotovy-pr> --text "…"`.
+`SHIP.md` pak uvede oddíl „Firemní standard“; část, která je stále
+„nevyplněno“, tam stojí jako otevřené riziko — řekni to uživateli.
+
 ```bash
 pflanzer ship --slug <slug>
 pflanzer ship --slug <slug> --variants A    # výslovně vítěz

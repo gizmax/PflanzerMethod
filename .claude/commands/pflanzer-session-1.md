@@ -93,8 +93,10 @@ postupuj v `/pm build`: staví se jen to, co `prompts` vypsal.
   a `pflanzer worktree guard --slug <slug>`. První PR pilotu
   (`docs/INTEGRATION_GUIDE.md` + `CLAUDE.md`) založí `worktree init-pr`.
 - Prompty A/B/C mají různý úhel (A minimum, B vedený multi-step, C chytré
-  defaulty). AI v nich čte `.pflanzer/CONSTITUTION.md` a
-  `docs/INTEGRATION_GUIDE.md`, **průběžně pouští lint/test/build** a každá
+  defaulty). AI v nich čte `docs/INTEGRATION_GUIDE.md`,
+  `.pflanzer/CONSTITUTION.md` a jako třetí dokument `.pflanzer/STANDARD.md`
+  (firemní standard; když varianta standard vědomě porušuje, poznamenej si to
+  pro Ship), **průběžně pouští lint/test/build** a každá
   varianta nese štítek „Varianta X k rozhodnutí".
 
 ## Krok 2 — Stavba (3× Claude Code paralelně)

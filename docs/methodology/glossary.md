@@ -26,6 +26,10 @@ Tyto termíny se ve výstupech toolu (CLI, hub, PR, SHIP.md, decision log) použ
 | **report** | `pflanzer report summary --slug S` (stránka pro vedení: rozhodnutí, náklad, kvalita, rizika) a `report portfolio` (tabulka přes projekty, `--csv`). |
 | **sloučené okno** | Okno **Bezpečnost a provoz** (`checkpoint … bezpecnost-provoz`): u pilotu bez osobních dat nahrazuje zvlášť Bezpečnost & právo a Provoz. S osobními daty zůstávají okna zvlášť; Právo (DPIA) samostatně jen u Full, když triage DPIA odložil. |
 | **Jak vážné to je?** | Jediná otázka Kickoffu (demo / pilot / ostré + osobní údaje); odvodí stupeň Quick / Lean / Full, okna a prahy. `personal_data: true` = třída dat aspoň L3. |
+| **ukázka** | První stupeň nasazení (ADR-0029): odpověď „demo“, stupeň Quick, `/pm live`. Malá skupina postaví tři varianty, nic nejde do produkce, kód se zahazuje. Potom pilot, potom další piloty. |
+| **firemní standard** | `.pflanzer/STANDARD.md` (ADR-0030): čtyři části (kód a frameworky, design, požadavky, hotový PR), které dodají zástupci kroků před první stavbou. Stavy části: vyplněno, „nemáme“, nevyplněno. |
+| **odchylka od standardu** | Místo, kde se vítěz vědomě liší od firemního standardu; zapisuje se `pflanzer standard deviation add` a je v `SHIP.md`. |
+| **zastoupení cesty** | Oddíl reportu pro vedení: u šesti kroků cesty jméno, feedback, podpis a AI náhrada; u podpisů čekání od Buildu nebo od Go. |
 | **závažnost** | Tři úrovně: **Kritické** (blokuje nasazení), **Důležité**, **Drobné**. |
 
 Mapování závažnosti: CLI vstup `critical` = Kritické; `major` / `high` = Důležité; `minor` / `medium` / `low` = Drobné.

@@ -46,6 +46,10 @@
          "acceptedAnswer": {"@type": "Answer", "text": "Efektem jest działający kod w Państwa repozytorium, a przy wspólnych sesjach zasiadają też bezpieczeństwo, prawo i utrzymanie. Narzędzie prowadzi podpisy okien, automatyczne kontrole i przekazanie zwycięskiego wariantu do rozwoju jako pull request."}},
         {"@type": "Question", "name": "Dlaczego nie jeden dobry programista z AI?",
          "acceptedAnswer": {"@type": "Answer", "text": "Sam dochodzi do granicy swojego działu, a jego wynik czeka potem na akceptację pozostałych. W małej grupie z przedstawicielami wszystkich kroków uwagi i podpisy powstają w trakcie pracy, więc późne akceptacje nie opóźniają wdrożenia."}},
+        {"@type": "Question", "name": "Czy musimy od razu zaczynać od pilota?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Nie. Pierwszy etap to demo: mała grupa buduje trzy warianty w jedno popołudnie, nic nie trafia na produkcję, a kod się wyrzuca. Pilot przychodzi, gdy Decider uzna, że warto. Metodę proszę oceniać dopiero po drugim lub trzecim pilocie."}},
+        {"@type": "Question", "name": "Czy kod będzie zgodny z naszymi standardami?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Standard podaje się na początku. Każdy przedstawiciel dostarcza swoją część: kod i frameworki, design manual, wymagania oraz to, co musi spełniać gotowy PR. Wystarczy link do dokumentu, który już istnieje. AI czyta go przed budową, a odstępstwa zwycięskiego wariantu są zapisane. Narzędzie sprawdza, że standard istnieje; jego spełnienie weryfikują automatyczne kontrole, przedstawiciele i review."}},
         {"@type": "Question", "name": "Czy musimy używać Claude Code?",
          "acceptedAnswer": {"@type": "Answer", "text": "Nie. Polecenie pflanzer działa z terminala, od Kickoffu przez pflanzer start aż po Ship. Claude Code dodaje jedno polecenie wejściowe /pm oraz AI buildera."}},
         {"@type": "Question", "name": "Co, jeśli nie mamy specjalisty od bezpieczeństwa, designera ani osoby z utrzymania?",
@@ -412,7 +416,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   </div>
   <ul class="proof" aria-label="Fakty o metodzie">
     <li>Open source, licencja MIT</li>
-    <li>968 testów automatycznych</li>
+    <li>980 testów automatycznych</li>
     <li><a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md">Porównanie 13 metod rozwoju z AI</a></li>
   </ul>
 </div>
@@ -531,7 +535,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     </div>
     <div class="steps">
       <div class="step on" data-n="0"><span class="when">Dziś</span><h3>Przekazania w&nbsp;kolejce</h3><p>Biznes przekazuje produktowi, produkt rozwojowi, rozwój bezpieczeństwu. Bezpieczeństwo, prawo i&nbsp;utrzymanie widzą prototyp dopiero na końcu, a&nbsp;każde przekazanie dokłada interpretację i&nbsp;późne weto.</p></div>
-      <div class="step" data-n="1"><span class="when">Kickoff, 15 min</span><h3>Wszyscy przy jednym stole</h3><p>Przedstawiciele sześciu kroków ścieżki uczestniczą we wspólnych sesjach od pierwszego dnia. Rdzeń tworzą 3–4 osoby, pozostali dołączają na okna po 20 minut. <code>/pm start</code></p></div>
+      <div class="step" data-n="1"><span class="when">Kickoff, 15 min</span><h3>Wszyscy przy jednym stole</h3><p>Przedstawiciele sześciu kroków ścieżki uczestniczą we wspólnych sesjach od pierwszego dnia. Rdzeń tworzą 3–4 osoby, pozostali dołączają na okna po 20 minut. Na początku każdy dostarcza standard firmy dla swojego kroku: kod, design, wymagania i&nbsp;to, co musi spełniać gotowy PR. <code>/pm start</code></p></div>
       <div class="step" data-n="2"><span class="when">Build, 3 h</span><h3>Trzy działające warianty</h3><p>AI buduje warianty A, B i&nbsp;C w&nbsp;Państwa repozytorium. Rdzeń siedzi przy jednym ekranie. <code>/pm build</code></p></div>
       <div class="step" data-n="3"><span class="when">Zbieranie feedbacku, 3–5 dni</span><h3>Przedstawiciele klikają i&nbsp;piszą</h3><p>Jeden adres, hasło osobno. Każdy pisze, co działa, a&nbsp;co nie, wprost przy ekranie. <code>pflanzer share</code></p></div>
       <div class="step" data-n="4"><span class="when">Decyzja, 60–90 min</span><h3>Decyzja zapada nad działającym kodem</h3><p>Decider mówi Go, Iterate lub Kill i&nbsp;głosuje jako ostatni. Kill jest pełnoprawnym wynikiem. <code>/pm decide</code></p></div>
@@ -717,6 +721,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="faq">
     <details><summary>Czym to się różni od design sprintu albo hackathonu?</summary><p>Efektem jest działający kod w&nbsp;Państwa repozytorium, a&nbsp;przy wspólnych sesjach zasiadają też bezpieczeństwo, prawo i&nbsp;utrzymanie. Narzędzie prowadzi podpisy okien, automatyczne kontrole i&nbsp;przekazanie zwycięskiego wariantu do rozwoju jako pull request.</p></details>
     <details><summary>Dlaczego nie jeden dobry programista z&nbsp;AI?</summary><p>Sam dochodzi do granicy swojego działu, a&nbsp;jego wynik czeka potem na akceptację pozostałych. W&nbsp;małej grupie z&nbsp;przedstawicielami wszystkich kroków uwagi i&nbsp;podpisy powstają w&nbsp;trakcie pracy, więc późne akceptacje nie opóźniają wdrożenia.</p></details>
+    <details><summary>Czy musimy od razu zaczynać od pilota?</summary><p>Nie. Pierwszy etap to demo: mała grupa buduje trzy warianty w&nbsp;jedno popołudnie, nic nie trafia na produkcję, a&nbsp;kod się wyrzuca. Pilot przychodzi, gdy Decider uzna, że warto. Metodę proszę oceniać dopiero po drugim lub trzecim pilocie.</p></details>
+    <details><summary>Czy kod będzie zgodny z&nbsp;naszymi standardami?</summary><p>Standard podaje się na początku. Każdy przedstawiciel dostarcza swoją część: kod i&nbsp;frameworki, design manual, wymagania oraz to, co musi spełniać gotowy PR. Wystarczy link do dokumentu, który już istnieje. AI czyta go przed budową, a&nbsp;odstępstwa zwycięskiego wariantu są zapisane. Narzędzie sprawdza, że standard istnieje; jego spełnienie weryfikują automatyczne kontrole, przedstawiciele i&nbsp;review.</p></details>
     <details><summary>Czy musimy używać Claude Code?</summary><p>Nie. Polecenie <code>pflanzer</code> działa z&nbsp;terminala, od <code>pflanzer start</code> aż po Ship. Claude Code dodaje jedno polecenie wejściowe <code>/pm</code> oraz AI buildera.</p></details>
     <details><summary>Co, jeśli nie mamy specjalisty od bezpieczeństwa, designera ani osoby z&nbsp;utrzymania?</summary><p>Brakującą rolę może zastąpić AI propozycją. Okno zawsze podpisuje człowiek, a&nbsp;propozycja AI nigdy nie nadpisuje jego podpisu. Decider i&nbsp;programista są zawsze ludźmi.</p></details>
     <details><summary>Co, jeśli bezpieczeństwo i&nbsp;tak powie nie?</summary><p>Powie to w&nbsp;oknie, w&nbsp;trakcie ścieżki, a&nbsp;nie po tygodniach nad gotową rzeczą. Warunki z&nbsp;podpisu trafiają do opisu PR. Brakujący podpis może przebić tylko Decider, świadomie i&nbsp;z&nbsp;uzasadnieniem w&nbsp;decision logu.</p></details>

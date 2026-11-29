@@ -46,6 +46,10 @@
          "acceptedAnswer": {"@type": "Answer", "text": "Le livrable est du code qui tourne dans votre dépôt, et la sécurité, le juridique et l’exploitation participent aux sessions communes. L’outil gère les signatures des fenêtres, les contrôles automatiques et la passation de la variante gagnante au développement sous forme de pull request."}},
         {"@type": "Question", "name": "Pourquoi pas un bon développeur avec l’IA ?",
          "acceptedAnswer": {"@type": "Answer", "text": "Seul, il bute sur la limite de son service et son résultat attend ensuite la validation de tous les autres. Dans un petit groupe où chaque étape est représentée, on commente et on signe pendant le travail : les validations tardives ne retardent pas la mise en production."}},
+        {"@type": "Question", "name": "Faut-il commencer directement par un pilote ?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Non. La première étape est une démo : un petit groupe construit trois variantes en un après-midi, rien ne part en production et le code est jeté. Le pilote vient quand le Decider estime que cela en vaut la peine. Ne jugez la méthode qu’après le deuxième ou le troisième pilote."}},
+        {"@type": "Question", "name": "Le code respectera-t-il nos standards ?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Vous donnez le standard au départ. Chaque représentant fournit sa partie : code et frameworks, charte de design, exigences et ce qu’une PR terminée doit respecter. Un lien vers un document existant suffit. L’IA le lit avant de construire et les écarts de la variante gagnante sont consignés. L’outil vérifie que le standard existe ; son respect est vérifié par les contrôles automatiques, les représentants et la revue."}},
         {"@type": "Question", "name": "Faut-il utiliser Claude Code ?",
          "acceptedAnswer": {"@type": "Answer", "text": "Non. La commande pflanzer fonctionne depuis le terminal, de Kickoff avec pflanzer start jusqu’au Ship. Claude Code ajoute une seule commande d’entrée, /pm, et un builder IA."}},
         {"@type": "Question", "name": "Et si nous n’avons pas d’expert sécurité, de designer ou de personne de l’exploitation ?",
@@ -412,7 +416,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   </div>
   <ul class="proof" aria-label="Faits sur la méthode">
     <li>Open source, licence MIT</li>
-    <li>968 tests automatisés</li>
+    <li>980 tests automatisés</li>
     <li><a href="https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md">Comparatif de 13 méthodes de développement IA</a></li>
   </ul>
 </div>
@@ -531,7 +535,7 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
     </div>
     <div class="steps">
       <div class="step on" data-n="0"><span class="when">Aujourd’hui</span><h3>Des passations à la chaîne</h3><p>Le métier passe au produit, le produit au développement, le développement à la sécurité. La sécurité, le juridique et l’exploitation ne voient le prototype qu’à la fin, et chaque passation ajoute des interprétations et un veto tardif.</p></div>
-      <div class="step" data-n="1"><span class="when">Kickoff, 15 min</span><h3>Tous autour d’une même table</h3><p>Les représentants des six étapes du parcours participent aux sessions communes dès le premier jour. Le noyau compte 3–4 personnes, les autres rejoignent des fenêtres de 20 minutes. <code>/pm start</code></p></div>
+      <div class="step" data-n="1"><span class="when">Kickoff, 15 min</span><h3>Tous autour d’une même table</h3><p>Les représentants des six étapes du parcours participent aux sessions communes dès le premier jour. Le noyau compte 3–4 personnes, les autres rejoignent des fenêtres de 20 minutes. Au départ, chacun fournit le standard de l’entreprise pour son étape : code, design, exigences et ce qu’une PR terminée doit respecter. <code>/pm start</code></p></div>
       <div class="step" data-n="2"><span class="when">Build, 3 h</span><h3>Trois variantes fonctionnelles</h3><p>L’IA construit les variantes A, B et C dans votre dépôt. Le noyau suit sur un seul écran. <code>/pm build</code></p></div>
       <div class="step" data-n="3"><span class="when">Collecte de feedback, 3 à 5 jours</span><h3>Les représentants cliquent et écrivent</h3><p>Une seule adresse, le mot de passe à part. Chacun écrit ce qui marche et ce qui ne marche pas, directement sur l’écran concerné. <code>pflanzer share</code></p></div>
       <div class="step" data-n="4"><span class="when">Décision, 60 à 90 min</span><h3>On décide sur du code qui tourne</h3><p>Le Decider dit Go, Iterate ou Kill, et vote en dernier. Kill est un résultat valide. <code>/pm decide</code></p></div>
@@ -717,6 +721,8 @@ footer .claim{font:700 var(--t0)/1.3 var(--display);color:var(--ink)}
   <div class="faq">
     <details><summary>En quoi est-ce différent d’un design sprint ou d’un hackathon&nbsp;?</summary><p>Le livrable est du code qui tourne dans votre dépôt, et la sécurité, le juridique et l’exploitation participent aux sessions communes. L’outil gère les signatures des fenêtres, les contrôles automatiques et la passation de la variante gagnante au développement sous forme de pull request.</p></details>
     <details><summary>Pourquoi pas un bon développeur avec l’IA&nbsp;?</summary><p>Seul, il bute sur la limite de son service et son résultat attend ensuite la validation de tous les autres. Dans un petit groupe où chaque étape est représentée, on commente et on signe pendant le travail : les validations tardives ne retardent pas la mise en production.</p></details>
+    <details><summary>Faut-il commencer directement par un pilote&nbsp;?</summary><p>Non. La première étape est une démo : un petit groupe construit trois variantes en un après-midi, rien ne part en production et le code est jeté. Le pilote vient quand le Decider estime que cela en vaut la peine. Ne jugez la méthode qu’après le deuxième ou le troisième pilote.</p></details>
+    <details><summary>Le code respectera-t-il nos standards&nbsp;?</summary><p>Vous donnez le standard au départ. Chaque représentant fournit sa partie : code et frameworks, charte de design, exigences et ce qu’une PR terminée doit respecter. Un lien vers un document existant suffit. L’IA le lit avant de construire et les écarts de la variante gagnante sont consignés. L’outil vérifie que le standard existe ; son respect est vérifié par les contrôles automatiques, les représentants et la revue.</p></details>
     <details><summary>Faut-il utiliser Claude Code&nbsp;?</summary><p>Non. La commande <code>pflanzer</code> fonctionne depuis le terminal, de <code>pflanzer start</code> jusqu’au Ship. Claude Code ajoute une seule commande d’entrée, <code>/pm</code>, et un builder IA.</p></details>
     <details><summary>Et si nous n’avons pas d’expert sécurité, de designer ou de personne de l’exploitation&nbsp;?</summary><p>L’IA peut tenir le rôle manquant par une proposition. La fenêtre est toujours signée par un humain, et la proposition de l’IA ne remplace jamais sa signature. Le Decider et le développeur sont toujours des humains.</p></details>
     <details><summary>Et si la sécurité dit non quand même&nbsp;?</summary><p>Elle le dit dans la fenêtre, en cours de parcours, et non après des semaines sur un produit fini. Les conditions de la signature sont reprises dans le texte de la PR. Seul le Decider peut passer outre une signature manquante, en connaissance de cause et avec le motif noté dans le decision log.</p></details>

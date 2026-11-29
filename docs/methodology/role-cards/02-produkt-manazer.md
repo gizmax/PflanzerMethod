@@ -12,6 +12,7 @@ Status v catalogu: **povinná** · Kdy se zve: vždy (core role)
 - Popis uživatele a úkolu, který řeší (JTBD karta, ne starší než 6 měsíců)
 - Metriku úspěchu s dnešním výchozím číslem
 - Zadání z Kickoffu rozepsané do kritérií, podle kterých se varianty posoudí
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (co produkt musí splnit: jazyky, podporovaná zařízení); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): OST v0 vyplněný aspoň na 60 %, podpis JTBD v Discovery Readiness Gate
 
 ## Podepisuješ

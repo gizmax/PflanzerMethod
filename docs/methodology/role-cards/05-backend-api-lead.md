@@ -12,6 +12,7 @@ Status v catalogu: **doporučená** · Kdy se zve: Mění se data nebo API?
 - Popis stávajícího API a datového modelu (OpenAPI, schéma)
 - Seznam týmů, kterým by změna API rozbila klienta
 - Plán migrace dat, pokud varianta mění model
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Kód a frameworky a Hotový PR; stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): ERD, NFR baseline, event taxonomy, RFC 7807 konvence chyb, ADR archiv za 12 měsíců
 
 ## Podepisuješ

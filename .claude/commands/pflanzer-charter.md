@@ -34,6 +34,13 @@ napíše „vyplň docs/INTEGRATION_GUIDE.md podle tohoto repa“ a zkontroluje,
 *Opravit teď / Pokračovat vědomě (uveď riziko) / Zastavit.* Bez preview
 deploye Build proběhne, ale sběr feedbacku nemá na co klikat — řekni to nahlas.
 
+**Firemní standard (ADR-0030):** spusť `pflanzer standard status`. U každé části
+ve stavu „nevyplněno“ požádej příslušného zástupce o odkaz, text, nebo výslovné
+„nemáme“ a zapiš to `pflanzer standard set --part <část> --source "…"`. Části:
+`kod` → vývoj, `design` → design, `pozadavky` → bezpečnost & právo / provoz /
+produkt, `hotovy-pr` → vývoj / reviewer. Kickoff to nikdy neblokuje; u dema
+(risk profil throwaway) je to jen doporučení.
+
 ## Krok 1 — Sběr (AskUserQuestion, max 3 bloky)
 
 1. **Zadání:** problém v 1 větě · **slug** (navrhni sám krátký, 2–4 slova
@@ -112,6 +119,9 @@ Pravidla (vynucuj):
 - **Jádro > 5** (nebo kdokoli naráz > 5) → navrhni zúžit scope nebo přesunout
   někoho na okno.
 - Zástupce bez mandátu rozhodnout v okně není zástupce.
+- **Demo s AI za produkt nebo design:** řekni jednou, že demo má ukázat malou
+  skupinu se zástupci celé cesty (ADR-0029), a nabídni, že pomůžeš jmenovat
+  člověka.
 - `pilot`/`production`: repo musí mít origin (`doctor`); `target_repo_url`
   se čte z `.pflanzer/project.toml`, neptej se na něj znovu.
 - `quick` nejde s audit-grade (ten je vždy Full).

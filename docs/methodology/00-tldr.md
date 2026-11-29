@@ -33,6 +33,9 @@ Povrch je jednoduchý: jeden vstup `/pm`, pět kroků
 Nasazuje se ve třech stupních (ADR-0029): **ukázka** (`/pm live`: malá skupina postaví tři
 varianty za jedno odpoledne, bez podpisů, kód se zahazuje), potom **pilot**, potom další piloty.
 
+Před první stavbou dodá každý zástupce **firemní standard** za svůj krok
+(`.pflanzer/STANDARD.md`: kód, design, požadavky, hotový PR; ADR-0030).
+
 Složitost je pod povrchem: v toolu (`pflanzer`), v ADR a v referenčních
 dokumentech níže. Effort ~6–8 PD, kalendářně ~8 dní.
 

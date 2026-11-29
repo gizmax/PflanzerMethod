@@ -168,6 +168,15 @@ zakládá worktrees a (volitelně) draft PR.
 
 Kde jste? `/pm status` — fáze a jeden další krok.
 
+## Před první stavbou
+
+- **Začíná se ukázkou**, ne pilotem: malá skupina postaví tři varianty za
+  jedno odpoledne (`/pm live`), kód se zahazuje. Pilot je druhý stupeň
+  (ADR-0029, [`zacni.md`](zacni.md)).
+- **Firemní standard** (`.pflanzer/STANDARD.md`): kód, design, požadavky
+  a hotový PR dodá každý zástupce za svůj krok, než AI začne stavět
+  (ADR-0030, [`faq.md`](faq.md#firemní-standard)).
+
 ## Tři pravidla
 
 - Každý krok cesty má **jméno**.

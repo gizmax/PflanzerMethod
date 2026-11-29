@@ -55,6 +55,7 @@ Sjednocuje výstupy gates a oken; vlastní ho vývoj s provozem.
 [ ] SLO baseline a runbook; on-call a alerty nastavené
 [ ] rollback otestovaný; feature flag default OFF, postupný rollout
 [ ] checkpointy bezpečnost & právo a provoz podepsané
+[ ] firemní standard: části vyplněné nebo „nemáme“, odchylky vítěze zapsané
 [ ] přístupnost: automat zelený; u veřejného rozhraní lidský review
 [ ] měření: eventy/instrumentace nasazené, dashboard metriky ze zadání
 [ ] podpora připravená (KB, makra) — je-li změna viditelná uživatelům
@@ -73,7 +74,10 @@ vývojového procesu přes PR**, ne re-implementace (ADR-0010). Generuje:
 - **`SHIP.md`** — primární výstup, **1 stránka**: vítěz (větev + SHA),
   skóre ze 100 vs práh, odpovědnosti (Decider, vlastník větve), příkaz
   `gh pr create`, checkpoint provozu, sekce „Změř po 30 dnech",
-  viditelnost AI nákladů a kontrola trailerů.
+  viditelnost AI nákladů a kontrola trailerů. Oddíl **Firemní standard**
+  (ADR-0030) uvádí stav čtyř částí `.pflanzer/STANDARD.md` (vyplněno,
+  „nemáme“, nevyplněno) a zapsané odchylky vítěze; nevyplněná část je
+  otevřené riziko. Nástroj neověřuje, že kód standard splňuje.
 - **Balíček per role** (doplněk pro audit, *sign-off package*): každý
   zástupce dostane jen svůj soubor.
 
@@ -88,6 +92,11 @@ vývojového procesu přes PR**, ne re-implementace (ADR-0010). Generuje:
 
 Placeholdery `TODO` v balíčcích jsou záměr — doplní tým podle kontextu.
 Do balíčku nepiš osobní údaje.
+
+**Zastoupení cesty a podpisy.** `pflanzer report summary` má oddíl
+„Zastoupení cesty“: kdo ze šesti kroků dal feedback, kdo podepsal a kde
+krok zastupuje AI (nouzové řešení, ADR-0023). Uvádí také, na čí podpis se
+čeká: od Buildu (checkpointy) a od Go (Rozhodnutí).
 
 **Metriky pilotu** (tool je zapíše, slouží k vylepšení metody): čas
 dny od Go do merge · gate score vítěze · počet kol Iterate · kolik kódu vítěze
@@ -165,8 +174,11 @@ Pod povrchem, mimo pět kroků hlavní cesty. Spouští ho ten, kdo vlastní mě
 T+90 je vstup pro zlepšení samotné metody (kalibrace váhy AI-only feedbacku,
 velikosti jádra, délky oken). Bez readoutů se metoda zlepšovat nedá.
 Reporty neuvádějí zrychlení jako dojem týmu, jen naměřené úseky vedle
-základny. První pilot týmu nese režii učení; metoda se hodnotí od druhého
-až třetího pilotu.
+základny. První pilot týmu nese režii učení; metoda se hodnotí až na třetím
+stupni nasazení, u dalších pilotů (ADR-0029). Retro také eviduje, kolik
+ukázek přešlo v pilot. Po 3 pilotech se přehodnotí firemní standard: kolik
+připomínek ve sběru feedbacku se týkalo věcí, které ve standardu byly,
+a kolik věcí, které v něm chyběly (ADR-0030).
 
 ## Review vítěze a porozumění (ADR-0025, ADR-0027)
 

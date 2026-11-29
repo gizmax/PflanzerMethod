@@ -11,6 +11,7 @@ Status v catalogu: **doporučená (default-on)** · Kdy se zve: Customer-facing 
 ## Přines do svého okna
 - Rychlou kontrolu přístupnosti každé varianty (8–10 bodů)
 - Seznam nálezů se závažností
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (úroveň přístupnosti); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): WCAG 2.2 AA filtr, persona se zdravotním omezením, axe DevTools / Pa11y CI / Lighthouse
 
 ## Podepisuješ

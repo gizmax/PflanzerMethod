@@ -72,6 +72,7 @@
           "Popis uživatele a úkolu, který řeší (JTBD karta, ne starší než 6 měsíců)",
           "Metriku úspěchu s dnešním výchozím číslem",
           "Zadání z Kickoffu rozepsané do kritérií, podle kterých se varianty posoudí",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (co produkt musí splnit: jazyky, podporovaná zařízení); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): OST v0 vyplněný aspoň na 60 %, podpis JTBD v Discovery Readiness Gate"
         ],
         "sign_off": [
@@ -178,6 +179,7 @@
           "Přístup do repa produktu a funkční lokální build i testy",
           "Design tokeny a existující komponenty, které mají varianty použít",
           "Diff walkthrough své varianty: co je znovupoužité, nové a mock",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Kód a frameworky a Hotový PR; stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): tech stack contract (ESLint / Prettier, a11y baseline), component manifest (Storybook), anti-pattern list"
         ],
         "sign_off": [
@@ -235,6 +237,7 @@
           "Popis stávajícího API a datového modelu (OpenAPI, schéma)",
           "Seznam týmů, kterým by změna API rozbila klienta",
           "Plán migrace dat, pokud varianta mění model",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Kód a frameworky a Hotový PR; stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): ERD, NFR baseline, event taxonomy, RFC 7807 konvence chyb, ADR archiv za 12 měsíců"
         ],
         "sign_off": [
@@ -292,6 +295,7 @@
           "Popis uživatele, jeho úkolu a potřeb přístupnosti",
           "Dnešní průchod uživatele (kde to bolí)",
           "Design tokeny a existující komponenty",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Design (manuál, knihovna komponent, tokeny); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): journey map, component inventory, brand voice & tone, seznam odchylek od design systému s ownerem"
         ],
         "sign_off": [
@@ -349,6 +353,7 @@
           "Jaká data AI vidí: žádná produkční data a osobní údaje v preview, promptech ani repu",
           "Kam smí síť: co smí agent a preview volat ven (default nic mimo povolený seznam)",
           "Kolik smí AI stát: strop tokenů / nákladů a kdo ho hlídá",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (bezpečnostní zásady firmy); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): STRIDE one-pager, třídy dat L1–L4, Approved AI Tool list a sandbox spec, SSO + MFA, DORA 3rd-party checklist"
         ],
         "sign_off": [
@@ -407,6 +412,7 @@
           "Kritické průchody, které se nesmí rozbít",
           "3–5 akceptačních scénářů s aspoň jednou chybovou cestou na variantu",
           "Lidskou kontrolu každého scénáře, který napsala AI",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Hotový PR (testy, které PR musí mít); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): test strategy a regression inventory, contract test (Pact), P2P checklist o 9 položkách"
         ],
         "sign_off": [
@@ -465,6 +471,7 @@
           "Kapacitu týmu na provoz a opravy po nasazení",
           "Závislosti na jiných týmech (identita, data, platforma)",
           "Odhad práce po nasazení v T-shirt velikostech",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Hotový PR (velikost a co kontroluje review); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): PI commit %, dependency map, capacity buffer 25 % (veto při > 80 %), 2denní spike"
         ],
         "sign_off": [
@@ -522,6 +529,7 @@
           "Jaké osobní údaje varianty zpracují a na jakém základě",
           "Zda je ve hře AI Act vyššího rizika nebo zvláštní kategorie dat",
           "Tvrzení v UI (marketing), která musí jít doložit",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (právní a GDPR zásady firmy); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): RoPA, DPIA trigger checklist (GDPR čl. 35), DPA + SCC per dodavatel, AI Act risk-tier"
         ],
         "sign_off": [
@@ -580,6 +588,7 @@
         "bring": [
           "Rychlou kontrolu přístupnosti každé varianty (8–10 bodů)",
           "Seznam nálezů se závažností",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (úroveň přístupnosti); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): WCAG 2.2 AA filtr, persona se zdravotním omezením, axe DevTools / Pa11y CI / Lighthouse"
         ],
         "sign_off": [
@@ -809,6 +818,7 @@
           "Rollback: jak a za jak dlouho se vrátíme (vypnutí flagu, revert)",
           "On-call: kdo má první týden telefon a jak ho zastihnout",
           "První hodina: co se sleduje (chyby, latence, metrika z Kickoffu) a kdo se dívá",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (výkon a provozní zásady); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): sandbox spec, approved runtime list, SLO baseline, observability contract (OTel), deploy footprint"
         ],
         "sign_off": [
@@ -865,6 +875,7 @@
         "bring": [
           "Pravidla tónu a značky (brand voice)",
           "Seznam stavů, na které se často zapomíná (chyba, prázdno, načítání)",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Design (tón a pravidla textů); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): plain language B1 / B2, pravidla ePrivacy / UCPD pro marketingová tvrzení"
         ],
         "sign_off": [
@@ -970,6 +981,7 @@
         "bring": [
           "Hranice domén, kterých se varianty dotýkají",
           "Seznam týmů, které změna ovlivní",
+          "Svou část firemního standardu (`.pflanzer/STANDARD.md`): Kód a frameworky (architektonické zásady); stačí odkaz nebo „nemáme“",
           "Pro hlubší kontrolu (stupeň Full): bounded contexts a domain model, integration map, ADR archiv, breaking-change registr"
         ],
         "sign_off": [
