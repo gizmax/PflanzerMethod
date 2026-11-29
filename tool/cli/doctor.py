@@ -167,6 +167,26 @@ def check_constitution(repo: Path) -> dict[str, str]:
     return _check(name, OK, ".pflanzer/CONSTITUTION.md")
 
 
+def check_standard(repo: Path) -> dict[str, str]:
+    """Firemní standard: jen ⚠ (nikdy ✗), takže připravenost ke Kickoffu neovlivní."""
+    name = "Firemní standard"
+    from tool.cli.standard import PARTS, STANDARD_REL, missing_parts, read_standard
+    info = read_standard(repo)
+    if not info["exists"]:
+        return _check(name, WARN, f"chybí {STANDARD_REL}",
+                      "`pflanzer init` ho vytvoří; pak `pflanzer standard set --part … --source …` "
+                      "(nebo `--source nemáme`).",
+                      "AI buildery nebudou znát design, požadavky ani definici hotového PR")
+    todo = missing_parts(info)
+    if not todo:
+        return _check(name, OK, STANDARD_REL)
+    names = ", ".join(PARTS[k] for k in todo)
+    return _check(name, WARN, f"nevyplněno: {names}",
+                  f'`pflanzer standard set --part {todo[0]} --source "<odkaz, cesta nebo text>"` '
+                  "(nebo `--source nemáme`; to je platná odpověď).",
+                  "pilot půjde, ale AI bude u těchto částí hádat firemní standard")
+
+
 LOCKFILE_ADVICE = {
     "package.json": "Commitni lockfile (`npm install` vytvoří package-lock.json) — install ve "
                     "worktrees (`npm ci`) ho potřebuje.",
@@ -497,7 +517,7 @@ def check_gates_yaml(repo: Path) -> dict[str, str] | None:
     return None
 
 
-THROWAWAY_SOFT_INFO = ("CI konfigurace", "Package manager / lockfile")
+THROWAWAY_SOFT_INFO = ("CI konfigurace", "Package manager / lockfile", "Firemní standard")
 
 
 def resolve_risk_profile(repo: Path, slug: str | None = None) -> str | None:
@@ -547,6 +567,7 @@ def _run_checks(repo: Path) -> list[dict[str, str]]:
         return rows
     rows.append(check_guide(repo))
     rows.append(check_constitution(repo))
+    rows.append(check_standard(repo))
     rows.append(check_project_toml(repo))
     rows.append(check_package_manager(repo))
     gy = check_gates_yaml(repo)

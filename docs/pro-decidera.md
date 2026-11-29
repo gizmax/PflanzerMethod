@@ -58,6 +58,7 @@ v závěrečném zápisu.
 | „AI napíše nebezpečný kód" | 20minutový **checkpoint** bezpečnosti & práva nad běžícími variantami (u pilotu bez osobních dat jedno sloučené okno Bezpečnost a provoz); bez podpisu se nic nenasadí |
 | „Nikdo za to neručí" | rozhodnutí a podpisy s **jmény** v `.pflanzer/decisions/` (git) |
 | „Kód nebude dost dobrý" | **automatické kontroly** (lint, testy, build, bezpečnost) jen na vítěze; pod skóre 80 (pilot) / 85 (produkce) ze 100 nejde dál bez vaší výslovné výjimky |
+| „Nebude to podle našich standardů" | **firemní standard** na začátku: kód, design, požadavky a hotový PR dodá každý zástupce za svůj krok; odchylky vítěze jsou v zápisu |
 | „Utratíme víc, než čekáme" | strop nákladů na AI se potvrzuje v checkpointu a spotřeba je v zápisu |
 | „Bude to nekonečné" | Iterate jen jednou; potom Go nebo Kill |
 | „Chybí nám specialista" | AI připraví předkontrolu, ale u pilotu a produkce **podepisuje vždy člověk**; vás (Decidera) a vývoj AI nenahrazuje nikdy |

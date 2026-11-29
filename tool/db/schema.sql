@@ -364,3 +364,18 @@ CREATE TABLE IF NOT EXISTS explain_back (
 );
 
 CREATE INDEX IF NOT EXISTS idx_explain_back_project ON explain_back(project_id);
+
+-- ==========================================================================
+-- standard_deviation: kde vítěz vědomě odchází od firemního standardu
+-- (.pflanzer/STANDARD.md, tool/cli/standard.py) → SHIP.md
+-- ==========================================================================
+CREATE TABLE IF NOT EXISTS standard_deviation (
+  id INTEGER PRIMARY KEY,
+  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  part TEXT NOT NULL CHECK (part IN ('kod', 'design', 'pozadavky', 'hotovy-pr')),
+  text TEXT NOT NULL,
+  added_by TEXT,
+  added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_standard_deviation_project ON standard_deviation(project_id);

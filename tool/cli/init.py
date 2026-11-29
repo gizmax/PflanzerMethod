@@ -35,6 +35,7 @@ NODE_BACKEND_TEMPLATE_PATH = (PLUGIN_ROOT / "tool" / "templates"
                               / "INTEGRATION_GUIDE.node-backend.md.template")
 GENERIC_TEMPLATE_PATH = PLUGIN_ROOT / "tool" / "templates" / "INTEGRATION_GUIDE.generic.md.template"
 CONSTITUTION_TEMPLATE_PATH = PLUGIN_ROOT / "tool" / "templates" / "CONSTITUTION.md.template"
+STANDARD_TEMPLATE_PATH = PLUGIN_ROOT / "tool" / "templates" / "STANDARD.md.template"
 GATES_TEMPLATE_PATH = PLUGIN_ROOT / "tool" / "templates" / "pflanzer.gates.yml.template"
 GATES_FILENAME = "pflanzer.gates.yml"
 
@@ -618,6 +619,17 @@ def init(target_repo: Path, force: bool = False) -> dict[str, Any]:
         constitution.write_text(CONSTITUTION_TEMPLATE_PATH.read_text(encoding="utf-8"),
                                 encoding="utf-8")
         actions.append("napsáno: .pflanzer/CONSTITUTION.md (doplň sekci „Doplň pro svůj repo“)")
+
+    # 1c. .pflanzer/STANDARD.md (firemní standard; existující soubor nikdy nepřepisujeme)
+    standard = pflanzer_dir / "STANDARD.md"
+    if standard.exists():
+        actions.append(".pflanzer/STANDARD.md už existuje (skip)")
+    else:
+        if not STANDARD_TEMPLATE_PATH.exists():
+            return {"ok": False, "reason": f"Template missing: {STANDARD_TEMPLATE_PATH}"}
+        standard.write_text(STANDARD_TEMPLATE_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+        actions.append("napsáno: .pflanzer/STANDARD.md (firemní standard: design, požadavky, "
+                       "hotový PR; stav ukáže `pflanzer standard status`)")
 
     # 2. tests/acceptance/.gitkeep
     acc_dir = target_repo / "tests" / "acceptance"

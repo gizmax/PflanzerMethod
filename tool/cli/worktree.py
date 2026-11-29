@@ -1254,7 +1254,7 @@ def _copy_kickoff_inputs(slug: str, worktrees: list[Path]) -> list[str]:
     if not (cwd / ".pflanzer").is_dir():
         return copied
     for rel in (f"tests/acceptance/{slug}.feature", ".pflanzer/CONSTITUTION.md",
-                "docs/INTEGRATION_GUIDE.md"):
+                ".pflanzer/STANDARD.md", "docs/INTEGRATION_GUIDE.md"):
         src = cwd / rel
         if not src.is_file():
             continue

@@ -45,6 +45,8 @@ Tabulka a text pro šéfa: [`faq.md`](faq.md#kolik-to-stojí).
 - [ ] Všechna okna v kalendáři (tabulka níže)
 - [ ] Preview prostředí pro varianty domluvené s provozem (nebo
       [`pflanzer share`](faq.md#tunel-lan-a-preview))
+- [ ] Firemní standard v `.pflanzer/STANDARD.md`: kód, design, požadavky,
+      hotový PR; každou část vyplní její zástupce ([jak](faq.md#firemní-standard))
 - [ ] `pflanzer doctor` hlásí „připraveno ke Kickoffu: ano“
 
 Max 5 lidí naráz. Krok bez jména a bez povolené AI náhrady = pilot nezačínejte.

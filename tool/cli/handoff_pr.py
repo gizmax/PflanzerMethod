@@ -1666,6 +1666,8 @@ def render_ship_md(slug: str, parts: dict[str, Any] | None = None) -> str:
         from tool.cli import understanding
         people_md += (understanding.render_why_md(slug)
                       + understanding.render_understanding_md(slug) + "\n")
+        from tool.cli import standard
+        people_md += standard.render_ship_md(slug) + "\n"
 
     pr_command = _pr_command_md(slug, parts) if parts["winner_block"] else ""
     md = f"""{BRAND}

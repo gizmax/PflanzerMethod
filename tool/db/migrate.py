@@ -95,6 +95,8 @@ ADDITIVE_TABLES: tuple[str, ...] = (
     # ADR-0027: věty „proč“ a vysvětlení vítěze zpět (tool/cli/understanding.py)
     "design_rationale",
     "explain_back",
+    # Firemní standard: odchylky vítěze od standardu (tool/cli/standard.py)
+    "standard_deviation",
 )
 
 

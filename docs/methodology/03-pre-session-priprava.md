@@ -21,6 +21,9 @@ Bez těchto pěti věcí Kickoff nesvolávej.
    testy, lint, build, CI a **preview deploy větví**. Ověř
    `pflanzer doctor` → „připraveno ke Kickoffu: ano". Při „ne" nezačínej,
    pokud chybějící věc vědomě nepřijmeš jako riziko (ADR-0022).
+   Doplň **firemní standard** (`.pflanzer/STANDARD.md`, ADR-0030): kód,
+   design, požadavky a hotový PR; každou část vyplní zástupce svého kroku,
+   stačí odkaz na existující dokument nebo výslovné „nemáme“.
    Před Kickoffem si ulož **základnu** (`pflanzer retro baseline`): jak
    dlouho v repu trvala cesta PR do merge před pilotem (ADR-0028).
 3. **Jména ke všem 6 krokům cesty** (byznys/Decider, produkt, design,
