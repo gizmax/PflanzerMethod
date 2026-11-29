@@ -16,6 +16,10 @@ a toolu jsou společné.
   Rozhodnutí; druhé kolo hlasování jen u Full), ADR-0027 (porozumění vítězi
   před Shipem; věty „proč“ hned, vysvětlení zpět jako doporučený krok),
   ADR-0028 (základna a nestabilita v retru).
+- **Hlavní teze** je nově první věc v README, `00-tldr.md`,
+  `00-lean-pflanzer.md` a `01-filozofie`: práce s AI zrychlí firmu jen
+  v malé skupině se zástupci celého procesu. ADR-0029 upřesněno: i ukázku
+  dělá skupina, ne vývojář sám.
 - **Nasazení po stupních (ADR-0029):** ukázka za půl dne, pilot, další
   piloty, každý stupeň s podmínkou přechodu. `/pm` v repu bez projektu
   nabízí jako první ukázku. Každé nové ADR říká, od kterého stupně platí.

@@ -6,6 +6,14 @@
 > K čemu je tento dokument: jedna obrazovka.
 > Říká, co metoda je, a posílá na dokument, který potřebuješ.
 
+## Hlavní teze
+
+Práce s AI (vibe coding) zrychlí firmu jen v **malé skupině, kde je
+zastoupen každý, kdo má v procesu firmy slovo**. Člověk s AI sám narazí na
+hranici svého oddělení a jeho výsledek čeká ve frontě na ostatní. Když
+zástupci připomínkují a podepisují během práce, nasazení se o pozdní
+schvalování nezpomalí.
+
 ## Co to je
 
 Malá skupina, ve které je zastoupena **celá cesta** od nápadu do produkce
@@ -22,8 +30,8 @@ Povrch je jednoduchý: jeden vstup `/pm`, pět kroků
 2. nejvýš 5 lidí naráz (jádro 3–4 celou dobu, ostatní na krátká okna),
 3. co umí zkontrolovat automat, nepotřebuje člověka v místnosti.
 
-Nasazuje se ve třech stupních (ADR-0029): **ukázka** za půl dne (`/pm live`,
-bez podpisů, kód se zahazuje), potom **pilot**, potom další piloty.
+Nasazuje se ve třech stupních (ADR-0029): **ukázka** (`/pm live`: malá skupina postaví tři
+varianty za jedno odpoledne, bez podpisů, kód se zahazuje), potom **pilot**, potom další piloty.
 
 Složitost je pod povrchem: v toolu (`pflanzer`), v ADR a v referenčních
 dokumentech níže. Effort ~6–8 PD, kalendářně ~8 dní.

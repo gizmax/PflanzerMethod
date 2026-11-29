@@ -16,6 +16,23 @@ Workshopy to řeší tím, že lidi posadí do místnosti, ale jejich výstupem
 je dokument, mockup nebo seznam úkolů — a alignment na slidech se při
 implementaci ukáže jako alignment na představách.
 
+**Hlavní teze metody:** práce s AI zrychlí firmu jen v malé skupině, kde
+je zastoupen každý, kdo má v procesu firmy slovo. Tři důvody:
+
+1. **AI zrychlí psaní, ne schvalování.** V datech 718 firem po nasazení
+   agentů přibylo kódu, ale průměrná doba review PR vzrostla o 49 %
+   (Chen a Stratton; čteno jen ze sekundárního zdroje).
+2. **Jednotlivec s AI skončí na hranici svého oddělení.** V rozhovorech
+   s 22 lidmi z produktových týmů stavěli designéři a produktoví manažeři
+   funkční prototypy sami, ale zasekli se na napojení na backend
+   a nasazení (Li a kol.).
+3. **Kdo připomínkuje během práce, nevetuje na konci.** Bezpečnost, právo
+   a provoz vidí běžící varianty v krátkých oknech a jejich podmínky jdou
+   do PR. Tohle je předpoklad metody, ne změřený výsledek; měří ho retro.
+
+Zdroje a jejich limity: [`../research/vylepseni-2026-11.md`](../research/vylepseni-2026-11.md),
+[`../research/vibe-coding-ve-firmach-2026.md`](../research/vibe-coding-ve-firmach-2026.md).
+
 Pflanzer Method posouvá rozhodování o krok dál: **rozhoduje se nad
 běžícím kódem, ne nad mockupem**. AI přesunula úzké hrdlo z psaní kódu
 na rozhodování; to potřebuje mandát a jména, ne počet lidí. Proto:

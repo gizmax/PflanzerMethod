@@ -20,13 +20,14 @@ Nezačínejte pilotem. Každý stupeň má vlastní výsledek a podmínku, kdy j
 
 | Stupeň | Co uděláte | Kdo, kolik | Výsledek | Dál jdete, když |
 |---|---|---|---|---|
-| 1. Ukázka | `/pm live "co řešíme"`, odpověď „demo“ | vývojář půl dne, Decider 15 min | tři běžící varianty a směr | Decider chce pilot; máte metriku, kill kritérium a jména 6 kroků |
+| 1. Ukázka | `/pm live "co řešíme"`, odpověď „demo“ | jádro 3–4 lidé jedno odpoledne, Decider 15 min | tři běžící varianty a směr | Decider chce pilot; máte metriku, kill kritérium a jména 6 kroků |
 | 2. Pilot | celá cesta níže | ~6–8 člověkodnů, ~8 dní | vítěz jako PR s podpisy | PR je sloučený a máte retro po 7 dnech |
 | 3. Další piloty | totéž na druhé a třetí věci | jako pilot | srovnání se základnou repa | metodu hodnoťte až tady |
 
-Ukázka běží v oddělených worktree nad syntetickými daty, bez podpisů a bez
-přístupu do produkce; nic se neslučuje a kód se zahazuje. Časy ukázky jsou
-plán, ne měření. Checklist a okna níže platí pro pilot.
+I ukázku dělá malá skupina se zástupci celé cesty, ne vývojář sám: proto
+metoda funguje. Běží v oddělených worktree nad syntetickými daty, bez podpisů
+a bez přístupu do produkce; kód se zahazuje. Časy jsou plán, ne měření
+(celá ukázka s feedbackem ~5 člověkodnů). Checklist a okna níže platí pro pilot.
 
 ## Kolik to stojí
 

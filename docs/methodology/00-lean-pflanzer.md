@@ -6,6 +6,14 @@
 > Kanonický zdroj průběhu a terminologie: ADR-0021; stupně a okna: ADR-0017. Pro regulované
 > prostředí (banky, DORA, AI Act High-risk) viz `docs/governance/`.
 
+## Hlavní teze
+
+Práce s AI (vibe coding) zrychlí firmu jen v **malé skupině, kde je
+zastoupen každý, kdo má v procesu firmy slovo**. Člověk s AI sám narazí na
+hranici svého oddělení a jeho výsledek čeká ve frontě na ostatní. Když
+zástupci připomínkují a podepisují během práce, nasazení se o pozdní
+schvalování nezpomalí.
+
 ## Co Pflanzer Method je
 
 **Malá skupina, ve které je zastoupena celá cesta** od nápadu do produkce,
