@@ -4,6 +4,14 @@
 
 > Pro koho: pro Decidera, buildera i zástupce kroků cesty, kteří chtějí metodu vyzkoušet.
 
+## Hlavní teze
+
+Práce s AI (vibe coding) zrychlí firmu jen v **malé skupině, kde je
+zastoupen každý, kdo má v procesu firmy slovo**. Člověk s AI sám narazí na
+hranici svého oddělení a jeho výsledek čeká ve frontě na ostatní. Když
+zástupci připomínkují a podepisují během práce, nasazení se o pozdní
+schvalování nezpomalí.
+
 ## Co to je
 
 Malá skupina lidí, ve které je zastoupena **celá cesta od nápadu do produkce**

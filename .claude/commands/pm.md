@@ -135,8 +135,9 @@ Není-li, jdi rovnou do sekce „Od nuly“ níže. Je-li, spusť `pflanzer doct
 a podle výsledku doporuč **jediný** krok:
 
 - „připraveno ke Kickoffu: ano“ → „Další krok: `/pm live "co řešíme"` —
-  ukázka (demo): vývojář půl dne, Decider 15 min, bez podpisů, kód se
-  zahazuje.“ Jednou větou dodej: kdo ukázku už má a chce pilot, jde na
+  ukázka (demo): jádro 3–4 lidé (produkt, design, vývoj) jedno odpoledne,
+  Decider 15 min, bezpečnost a provoz na náhled; bez podpisů, kód se
+  zahazuje.“ Připomeň, že ukázku dělá skupina, ne vývojář sám. Jednou větou dodej: kdo ukázku už má a chce pilot, jde na
   `/pm start` (ADR-0029: nejdřív ukázka, potom pilot).
 - „ne“ → vypiš, co chybí a jak to opravit (doctor to říká), a krok „oprav a
   spusť znovu `/pm`“.

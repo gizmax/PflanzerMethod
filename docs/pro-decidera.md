@@ -24,10 +24,15 @@ Za zhruba týden:
 
 ## Nejdřív ukázka, potom pilot
 
-Nemusíte se hned zavázat k pilotu. První stupeň je **ukázka**: jeden vývojář
-za půl dne postaví tři varianty, vy dáte 15 minut na začátku a podíváte se na
-výsledek. Běží odděleně, bez přístupu do produkce, a kód se zahazuje. Teprve
-když řeknete, že to stojí za to, přijde pilot popsaný níže.
+Nemusíte se hned zavázat k pilotu. První stupeň je **ukázka**: malá skupina
+(produkt, design, vývoj) za jedno odpoledne postaví tři varianty, bezpečnost
+a provoz se na ně přijdou podívat a vy dáte 15 minut na začátku. Běží
+odděleně, bez přístupu do produkce, a kód se zahazuje. Teprve když řeknete,
+že to stojí za to, přijde pilot popsaný níže.
+
+Proč skupina a ne jeden šikovný vývojář s AI: sám skončí na hranici svého
+oddělení a jeho výsledek pak čeká na schválení ostatních. Když u toho
+zástupci jsou od začátku, schvalování nasazení nezdrží.
 
 ## Co potřebujeme od vás
 

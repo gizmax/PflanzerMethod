@@ -2,7 +2,7 @@
 
 **Pflanzer Method | pflanzer.cz/method**
 
-**Status:** Accepted · 2026-11-29
+**Status:** Accepted · 2026-11-29 (upřesněno týž den: ukázku dělá malá skupina)
 **Související:** ADR-0017 (stupně Quick / Lean / Full), ADR-0021 (malá
 skupina, celá cesta), ADR-0023 (AI náhrada chybějící role), ADR-0025 až
 0028, [`../research/vibe-coding-ve-firmach-2026.md`](../research/vibe-coding-ve-firmach-2026.md)
@@ -31,7 +31,7 @@ tedy často přichází s hotovou skicou, ne s prázdným zadáním.
 | Varianta | Pro | Proti |
 |----------|-----|-------|
 | A. Stav dnes (vstup je pilot) | Nic se nemění; první výsledek je rovnou PR | Vysoký práh; firma platí týden přípravy, než cokoli uvidí |
-| **B. Tři stupně nasazení s podmínkou přechodu: ukázka, pilot, další piloty** | První výsledek za půl dne s jedním vývojářem; každý další závazek až po vlastním důkazu; používá stupně, které nástroj už má | Ukázka není důkaz účinnosti; hrozí, že tým u ukázky zůstane |
+| **B. Tři stupně nasazení s podmínkou přechodu: ukázka, pilot, další piloty** | První výsledek za jedno odpoledne v malé skupině; každý další závazek až po vlastním důkazu; používá stupně, které nástroj už má | Ukázka není důkaz účinnosti; hrozí, že tým u ukázky zůstane |
 | C. Zrušit část pravidel pilotu | Nejjednodušší pilot | Ztrácí kontrolu přesně tam, kde jde kód do produkce |
 
 ## Rozhodnutí
@@ -39,10 +39,15 @@ tedy často přichází s hotovou skicou, ne s prázdným zadáním.
 Varianta **B**.
 
 1. **Stupeň 1, ukázka.** Odpověď „demo“ v Kickoffu, stupeň Quick,
-   `/pm live`. Stačí Decider na 15 minut a jeden vývojář; produkt a design
-   smí zastoupit AI (ADR-0023). Plán: instalace zhruba 30 minut, Kickoff
-   a Build 60–90 minut. Výsledek jsou tři běžící varianty nad reálným repem
-   a Rozhodnutí o směru.
+   `/pm live`. Ukázku dělá **malá skupina se zástupci celé cesty**, ne
+   vývojář sám: jádro 3–4 lidé (produkt, design, vývoj), Decider na
+   15 minut, bezpečnost & právo a provoz na krátký náhled bez podpisu.
+   Skupina je to, co ukázka firmě předvádí. AI náhrada chybějící role
+   (ADR-0023) je nouzové řešení, ne výchozí stav. Plán: instalace zhruba
+   30 minut, Kickoff a Build 60–90 minut; celá ukázka včetně sběru
+   feedbacku a Rozhodnutí je v nástroji plánovaná na 5 člověkodnů.
+   Výsledek jsou tři běžící varianty nad reálným repem a Rozhodnutí
+   o směru.
 2. **Mantinely ukázky.** Varianty žijí v oddělených worktree, pracují jen
    se syntetickými daty, agent nemá přístup do produkce, nic se neslučuje
    a nic se nepodepisuje. Kód ukázky se zahazuje (ADR-0005). Platí
