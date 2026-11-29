@@ -8,10 +8,25 @@
 
 Metoda: malá skupina se zástupci celé cesty od nápadu po provoz postaví s AI
 tři běžící varianty na vašem reálném repu, Decider rozhodne nad nimi a vítěz
-jde jako PR. Potřebujete **~1 týden přípravy** (hlavně kalendáře) a **~8 dní**
-na pilot. Hodí se to na menší věc s jednou metrikou; **nehodí** na platby,
+jde jako PR. Pilot potřebuje **~1 týden přípravy** (hlavně kalendáře) a **~8 dní**.
+Hodí se to na menší věc s jednou metrikou; **nehodí** na platby,
 regulované banky, nativní mobilní appky ani projekt bez člověka, který smí
 říct Go i Kill — [test 30 sekund](faq.md#hodí-se-to-pro-nás).
+
+## Nasazení ve třech stupních
+
+Nezačínejte pilotem. Každý stupeň má vlastní výsledek a podmínku, kdy jít dál
+(návrh [ADR-0029](decisions/0029-nasazeni-po-stupnich.md)).
+
+| Stupeň | Co uděláte | Kdo, kolik | Výsledek | Dál jdete, když |
+|---|---|---|---|---|
+| 1. Ukázka | `/pm live "co řešíme"`, odpověď „demo“ | vývojář půl dne, Decider 15 min | tři běžící varianty a směr | Decider chce pilot; máte metriku, kill kritérium a jména 6 kroků |
+| 2. Pilot | celá cesta níže | ~6–8 člověkodnů, ~8 dní | vítěz jako PR s podpisy | PR je sloučený a máte retro po 7 dnech |
+| 3. Další piloty | totéž na druhé a třetí věci | jako pilot | srovnání se základnou repa | metodu hodnoťte až tady |
+
+Ukázka běží v oddělených worktree nad syntetickými daty, bez podpisů a bez
+přístupu do produkce; nic se neslučuje a kód se zahazuje. Časy ukázky jsou
+plán, ne měření. Checklist a okna níže platí pro pilot.
 
 ## Kolik to stojí
 

@@ -38,6 +38,9 @@ a toolu jsou společné.
   studie o vibe codingu ve firmách a pět návrhů pro metodu (vstup
   „prototyp z byznysu“, zadání variant vlastními slovy, plán před stavbou,
   pravidlo dvou pokusů, dvě bezpečnostní položky).
+- Návrh [ADR-0029](docs/decisions/0029-nasazeni-po-stupnich.md): nasazení
+  ve třech stupních (ukázka za půl dne, pilot, další piloty) s podmínkou
+  přechodu; `docs/zacni.md` má nový úvodní oddíl.
 
 ## [0.6.0] — 2026-10-21
 
