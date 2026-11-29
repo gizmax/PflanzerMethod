@@ -266,6 +266,27 @@ Agent zvládne produkční kód jen v repu, které ho udrží na uzdě. Musí b�
 Co chybí, `doctor` řekne i s radou. Nezačínejte Kickoff na „ne", pokud
 chybějící věc vědomě nepřijmete jako riziko.
 
+### Firemní standard
+
+Aby vítěz odpovídal tomu, jak se u vás píše a navrhuje, řekněte to na
+začátku, ne připomínkami na konci (ADR-0030). `pflanzer init` založí
+`.pflanzer/STANDARD.md` se čtyřmi částmi; každou vyplní zástupce svého kroku:
+
+| Část | Kdo | Co tam patří |
+|---|---|---|
+| Kód a frameworky | vývoj | odkaz na `docs/INTEGRATION_GUIDE.md` |
+| Design | design | design manuál, knihovna komponent, tokeny, tón textů |
+| Požadavky | bezpečnost & právo, provoz, produkt | přístupnost, výkon, prohlížeče, jazyky |
+| Hotový PR | vývoj, reviewer | velikost, testy, co kontroluje review |
+
+Stačí odkaz na dokument, který už máte: `pflanzer standard set --part design
+--source "https://…"`. Když něco nemáte, napište to výslovně (`--source nemáme`);
+je to platná odpověď. Stav ukáže `pflanzer standard status`, nevyplněné části
+hlásí `pflanzer doctor` jako varování. AI buildeři standard čtou před stavbou
+a `SHIP.md` uvede stav částí i odchylky vítěze (`pflanzer standard deviation
+add --slug S --part design --text "…"`). Nástroj neověřuje, že kód standard
+splňuje; to hlídají brány kvality, zástupci a review.
+
 U **throwaway** dema je `docs/INTEGRATION_GUIDE.md` jen doporučení (⚠, Kickoff
 neblokuje) a chybějící CI či lockfile je jen informace. Risk profil se bere z
 projektu (`pflanzer doctor --slug <slug>`) nebo z `default_risk_profile` v

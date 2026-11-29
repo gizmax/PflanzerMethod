@@ -20,6 +20,9 @@ a toolu jsou společné.
   `00-lean-pflanzer.md` a `01-filozofie`: práce s AI zrychlí firmu jen
   v malé skupině se zástupci celého procesu. ADR-0029 upřesněno: i ukázku
   dělá skupina, ne vývojář sám.
+- **Firemní standard (ADR-0030):** `.pflanzer/STANDARD.md` se čtyřmi
+  částmi (kód, design, požadavky, hotový PR) jako vstup před první stavbou.
+  Vyplňuje zástupce svého kroku; „nemáme“ je platná odpověď.
 - **Web:** první výzva je ukázka, ne pilot; nová otázka „Proč ne jeden
   šikovný vývojář s AI?“; popis retra odpovídá ADR-0028 (7 jazyků).
 - **Nasazení po stupních (ADR-0029):** ukázka za půl dne, pilot, další
@@ -35,6 +38,9 @@ a toolu jsou společné.
   `pflanzer retro instability` (reverty a opravy na T+7 / T+30),
   `retro measure --pr-url` nově měří tři úseky: Go → PR, PR → první
   review, první review → merge.
+- `pflanzer standard status | set | deviation add`; `pflanzer init` zakládá
+  `.pflanzer/STANDARD.md`, `doctor` varuje na nevyplněné části, prompty pro
+  buildery standard čtou a `SHIP.md` uvádí stav částí a odchylky.
 - `pflanzer report summary` má oddíl „Zastoupení cesty“: kdo ze šesti kroků
   má jméno, kdo dal feedback, kdo podepsal a kde zastupuje AI. U podpisů
   ukazuje čekání od Buildu (bezpečnost, právo) nebo od Go (provoz).
