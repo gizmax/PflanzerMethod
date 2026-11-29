@@ -1541,6 +1541,11 @@ def _builder_rules(slug: str, hook: str, variant: str, has_feature: bool,
         if has_feature else ""
     )
     n = 4 if has_feature else 3
+    standard_line = ""
+    if (Path.cwd() / ".pflanzer" / "STANDARD.md").is_file():
+        standard_line = ("   Třetí dokument: `.pflanzer/STANDARD.md` (firemní standard: design, požadavky, "
+                         "definice hotového PR). Drž se částí, které mají zdroj; části „nemáme“ "
+                         "a „nevyplněno“ nevyžadují nic zvláštního.\n")
     green = ("commitni JEN zelené (throw-away: stačí, že prochází ten 1 smoke / akceptační test "
              f"hlavního toku v `{acc_file}`, víc testů nepiš)" if throwaway
              else "commitni JEN zelené")
@@ -1566,7 +1571,7 @@ def _builder_rules(slug: str, hook: str, variant: str, has_feature: bool,
 1. Přečti `.pflanzer/CONSTITUTION.md` a drž se jí (nepřekročitelná pravidla).
 2. Přečti `docs/INTEGRATION_GUIDE.md` a drž se jeho konvencí (auth, API klient,
    state, logger, folder layout, test runner). Pokud chybí, zastav se a zeptej se týmu.
-{feature_line}{n}. Přečti 3–5 existujících souborů podobného typu (glob) a použij stejné patterns.
+{standard_line}{feature_line}{n}. Přečti 3–5 existujících souborů podobného typu (glob) a použij stejné patterns.
 
 PAK kóduj:
 {n + 1}. Po KAŽDÉM logickém kroku spusť {checks} a {green}.

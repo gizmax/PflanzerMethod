@@ -31,7 +31,9 @@
 
 1. Přečti `docs/INTEGRATION_GUIDE.md` (případně `INTEGRATION_GUIDE.md`
    v rootu) — auth, API client, state, logger, feature flags, folder layout.
-   Pokud chybí, zastav se a zeptej se týmu.
+   Pokud chybí, zastav se a zeptej se týmu. Existuje-li `.pflanzer/STANDARD.md`
+   (firemní standard: design, požadavky, definice hotového PR), přečti ho jako
+   třetí dokument a drž se částí, které mají zdroj.
 2. Přečti `tests/acceptance/{{slug}}.feature` — Gherkin scénáře od
    Decidera **jsou specifikace**. Implementace musí projít všemi.
 3. Najdi 3–5 existujících komponent / modulů podobného typu a drž jejich

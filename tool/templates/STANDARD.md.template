@@ -1,0 +1,43 @@
+**Pflanzer Method | pflanzer.cz/method**
+
+# Firemní standard — co musí splnit varianty a vítězný PR
+
+> Firma ho napíše jednou před prvním Buildem. AI buildeři ho čtou jako třetí dokument
+> (po `.pflanzer/CONSTITUTION.md` a `docs/INTEGRATION_GUIDE.md`), takže varianty i PR
+> sedí do firmy bez přepisování.
+>
+> Každá ze čtyř částí je v jednom ze tří stavů:
+> - **vyplněno** — řádek `Zdroj:` odkazuje na odkaz, cestu v repu, nebo pod ním stojí vlastní text;
+> - **nemáme** — firma napíše `Zdroj: nemáme`; je to platná a poctivá odpověď, AI pak volí rozumné výchozí;
+> - **nevyplněno** — pořád je tu šablonový placeholder `<doplň>`; Doctor na to upozorní.
+>
+> Každý zástupce vyplní jen svou část, jednou: design → část Design, bezpečnost a provoz →
+> Požadavky, vývojáři → Kód a Hotový PR. Řádek lze nastavit i příkazem
+> `pflanzer standard set --part design --source "…"`; stav ukáže `pflanzer standard status`.
+
+## 1. Kód a frameworky
+<!-- part: kod -->
+Zdroj: docs/INTEGRATION_GUIDE.md
+
+> Stack, konvence a struktura repa jsou v `docs/INTEGRATION_GUIDE.md`. Tato část je vyplněná,
+> když ten průvodce existuje a je vyplněný (kontrola v `pflanzer doctor`).
+
+## 2. Design
+<!-- part: design -->
+Zdroj: <doplň>
+
+> Design manuál (odkaz nebo cesta), knihovna komponent, design tokeny (barvy, písma, rozestupy),
+> tón textů.
+
+## 3. Požadavky
+<!-- part: pozadavky -->
+Zdroj: <doplň>
+
+> Úroveň přístupnosti (např. WCAG 2.2 AA), výkon, podporované prohlížeče a zařízení, jazyky.
+
+## 4. Hotový PR
+<!-- part: hotovy-pr -->
+Zdroj: <doplň>
+
+> Co musí PR splnit, aby šel přijmout bez přepisování: velikost, pokrytí testy, co kontroluje
+> review, pojmenování.

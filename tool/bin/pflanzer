@@ -89,6 +89,7 @@ case "$SUB" in
     echo ""
     echo "Cesta projektem (v tomto pořadí):"
     echo "  pflanzer start --spec kickoff.json   # 1. Kickoff bez Claude Code (ukázka: pflanzer start --help)"
+    echo "  pflanzer standard status       #    firemní standard předem (design, požadavky, hotový PR); doplní se příkazem standard set"
     echo "  pflanzer build                 # 2. Build: nápověda (worktrees, prompty, preview)"
     echo "  pflanzer prompts --slug S      #    prompty pro buildery"
     echo "  pflanzer record --spec spec.json   # 3. zápis hodnocení Buildu"
