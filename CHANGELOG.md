@@ -16,6 +16,9 @@ a toolu jsou společné.
   Rozhodnutí; druhé kolo hlasování jen u Full), ADR-0027 (porozumění vítězi
   před Shipem; věty „proč“ hned, vysvětlení zpět jako doporučený krok),
   ADR-0028 (základna a nestabilita v retru).
+- **Nasazení po stupních (ADR-0029):** ukázka za půl dne, pilot, další
+  piloty, každý stupeň s podmínkou přechodu. `/pm` v repu bez projektu
+  nabízí jako první ukázku. Každé nové ADR říká, od kterého stupně platí.
 - **Rozhodnutí:** jádro hlasuje tiše dřív, než uvidí AI souhrn; AI vítěze
   nedoporučuje a varianty neřadí. Decision log má část „AI vstup“.
 - **Retro:** cíl „≥ 80 % LOC vítěze beze změny“ zrušen (údaj zůstává);

@@ -22,6 +22,13 @@ Za zhruba týden:
   a podpisy bezpečnosti a provozu, nic se nepřepisuje;
 - **zápis rozhodnutí v gitu**: kdo co rozhodl, proč, kdo podepsal.
 
+## Nejdřív ukázka, potom pilot
+
+Nemusíte se hned zavázat k pilotu. První stupeň je **ukázka**: jeden vývojář
+za půl dne postaví tři varianty, vy dáte 15 minut na začátku a podíváte se na
+výsledek. Běží odděleně, bez přístupu do produkce, a kód se zahazuje. Teprve
+když řeknete, že to stojí za to, přijde pilot popsaný níže.
+
 ## Co potřebujeme od vás
 
 1. **Mandát říct Go i Kill.** Když nemůžete zastavit, nejste Decider.
