@@ -17,6 +17,10 @@ Argumenty: `$ARGUMENTS` = problém v 1 větě (jinak se zeptej).
 
 ## Pro koho
 
+`/pm live` je **první stupeň nasazení: ukázka** (ADR-0029). Dělá ji malá
+skupina: jádro 3–4 lidé, Decider 15 min, bezpečnost a provoz se přijdou
+podívat bez podpisu. AI náhrada kroku je jen záloha, když člověk není.
+
 Malý interní tool, kde Decider může být u Kickoffu prvních 15 min a pak
 přijít až na Rozhodnutí. Jádro 3–4 lidé u jedné obrazovky, **nikdy víc než
 5 naráz**. Pro větší nebo rizikovější věc dělej `/pm start` a `/pm build`

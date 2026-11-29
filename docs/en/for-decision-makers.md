@@ -24,6 +24,20 @@ In about a week:
   security and operations sign-offs, with nothing rewritten afterwards;
 - **a decision record in git**: who decided what, why, and who signed off.
 
+## First a demo, then a pilot
+
+You do not have to commit to a pilot straight away. The first level is the
+**demo**: a small group (product, design, development) builds three variants in
+one afternoon, security and operations come to look at them, and you give 15
+minutes at the start. It runs separately, without access to production, and the
+code is thrown away. Only when you say it is worth it does the pilot described
+below follow.
+
+Why a group and not one capable developer with AI: alone, they end up at the
+edge of their own department and their result then waits for everyone else's
+approval. When the representatives are there from the start, approving the
+deployment does not hold it up.
+
 ## What we need from you
 
 1. **A mandate to say both Go and Kill.** If you cannot stop it, you are not the Decider.
@@ -49,6 +63,7 @@ and you will see it in the final record.
 | "AI will write unsafe code" | a 20-minute security & legal **checkpoint** on the running variants (for a pilot without personal data, one merged Security and operations window); nothing is deployed without a sign-off |
 | "Nobody is accountable" | decisions and sign-offs with **names** in `.pflanzer/decisions/` (git) |
 | "The code won't be good enough" | **automatic checks** (lint, tests, build, security) on the winner only; below a score of 80 (pilot) / 85 (production) out of 100 it goes no further without your explicit exception |
+| "It won't meet our standards" | the **company standard** at the start: each representative supplies code, design, requirements and a finished PR for their own step; the winner's deviations are in the record |
 | "We'll spend more than expected" | the AI cost cap is confirmed at the checkpoint and the usage is in the record |
 | "It will never end" | Iterate only once; after that, Go or Kill |
 | "We lack a specialist" | AI prepares a pre-check, but for a pilot and production **a person always signs off**; AI never replaces you (the Decider) or development |
