@@ -30,7 +30,7 @@ zkušeností z Asyncu. Pak ukaž: ke každé variantě argument pro a proti,
 commitment index, top 3 spory (osa, hlasy per krok cesty, návrh řešení),
 počet critical. **Nikdy nedoporučuj vítěze a varianty neřaď**; na dotaz
 „která je lepší“ odpověz argumenty pro a proti u každé. Při zápisu
-rozhodnutí se zeptej Decidera na jednu větu k AI vstupu (`--ai-deviation`). Chybí feedback? Zpět na `/pm feedback`.
+rozhodnutí se zeptej Decidera na jednu větu k AI vstupu (`--ai-deviation`). Chybí feedback? Zpět na `/pm feedback`. Když `decide prep` varuje, že někdo ze zástupců kroků cesty zůstal bez feedbacku (`silent_reps`), je to jen varování: ozvěte se mu, nebo to zapište do rationale.
 
 ## Krok 2 — Critical
 

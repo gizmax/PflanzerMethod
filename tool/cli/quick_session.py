@@ -649,6 +649,13 @@ def bootstrap(
         from tool.cli.checkpoint import signer_guidance
         warnings.append(signer_guidance("bezpecnost", owners_by_step, risk_profile))
     warnings += people_check(core, owners_by_step)
+    if risk_profile == "throwaway" and owners_by_step:
+        ai_steps = [s for s in ("produkt", "design") if is_ai_owner(owners_by_step.get(s))]
+        if ai_steps:
+            warnings.append(
+                "Ukázka má předvést práci malé skupiny se zástupci celé cesty. "
+                f"{'/'.join(s.capitalize() for s in ai_steps)} zastupuje AI: ukázka tak neukáže "
+                "to hlavní. Pokud to jde, přizvěte člověka.")
 
     warnings += constitution_conflicts(hook, metric, acceptance_criteria_md)
 

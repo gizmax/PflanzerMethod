@@ -49,6 +49,7 @@ from tool.cli.db import audit, current_actor, display_path, transaction  # noqa:
 from tool.cli.extract import BRAND, DATA_ROOT, table_has_col  # noqa: E402
 from tool.cli.feedback_pull import aggregate as pull_aggregate  # noqa: E402
 from tool.cli.feedback_pull import critical_summary_lines, dispute_lines, top_disputes  # noqa: E402
+from tool.cli.feedback_pull import silent_reps as _silent_reps  # noqa: E402
 from tool.cli.ux import (  # noqa: E402
     CzechArgumentParser,
     did_you_mean,
@@ -447,6 +448,7 @@ def prep(slug: str) -> dict[str, Any]:
         focus = focus_variants(conn, project_id)
         arguments = variant_arguments(conn, project_id)
         tier = tier_of(conn, project_id)
+        silent = _silent_reps(conn, project_id, agg["raw_feedback"])  # AI náhrady se nehlásí
         # jen auditní stopa, že souhrn vznikl (ADR-0026: „AI vstup“ v decision logu); data se nemění
         audit(conn, action="session_2.prep", target_type="project", target_id=project_id,
               payload={"slug": slug})
@@ -485,6 +487,7 @@ def prep(slug: str) -> dict[str, Any]:
         "winner": agg["winner"],
         "critical_on_all_variants": agg["critical_on_all_variants"],
         "top_disputes": top_disputes(agg["raw_feedback"], 3),
+        "silent_reps": silent,
         "conflicts": conflicts["top_conflicts"][:3],  # top 3
         "unmapped_conflicts": conflicts["unmapped_count"],
         "next_action": _suggest_next_action(commitment_index, len(criticals), conflicts),
@@ -1011,7 +1014,14 @@ def _prep_view(out: dict[str, Any]) -> tuple[str, list[str], list[str], str, dic
         nxt = (f"Decider rozhodne: `pflanzer decide --slug {slug} go "
                f"--winner {'|'.join(sorted(v['variant'] for v in out['variants'])) or 'A|B|C'} "
                "--rationale \"proč\"`")
-    return (f"Příprava Rozhodnutí: {slug}", lines[:30], [], nxt,
+    warns: list[str] = []
+    silent = out.get("silent_reps") or []
+    if silent:
+        who = ", ".join(f"{r['label']} ({r['name']})" for r in silent)
+        warns.append(
+            f"Pozor: bez feedbacku zůstává {who}. Rozhodnutí bez jejich hlasu znamená, že "
+            "jejich připomínky přijdou až po něm. Ozvěte se jim, nebo to zapište do rationale.")
+    return (f"Příprava Rozhodnutí: {slug}", lines[:30], warns, nxt,
             {"open_critical": bool(on_win), "alt_tips": tips_out})
 
 
