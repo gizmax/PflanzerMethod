@@ -12,6 +12,7 @@ Status v catalogu: **doporučená** · Kdy se zve: Vzniká nový user flow nebo 
 - Popis uživatele, jeho úkolu a potřeb přístupnosti
 - Dnešní průchod uživatele (kde to bolí)
 - Design tokeny a existující komponenty
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Design (manuál, knihovna komponent, tokeny); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): journey map, component inventory, brand voice & tone, seznam odchylek od design systému s ownerem
 
 ## Podepisuješ

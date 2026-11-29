@@ -12,6 +12,7 @@ Status v catalogu: **doporučená** · Kdy se zve: Mění se UI nebo přidává 
 - Přístup do repa produktu a funkční lokální build i testy
 - Design tokeny a existující komponenty, které mají varianty použít
 - Diff walkthrough své varianty: co je znovupoužité, nové a mock
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Kód a frameworky a Hotový PR; stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): tech stack contract (ESLint / Prettier, a11y baseline), component manifest (Storybook), anti-pattern list
 
 ## Podepisuješ

@@ -12,6 +12,7 @@ Status v catalogu: **povinná při triggeru** · Kdy se zve: Jakákoli zmínka '
 - Kritické průchody, které se nesmí rozbít
 - 3–5 akceptačních scénářů s aspoň jednou chybovou cestou na variantu
 - Lidskou kontrolu každého scénáře, který napsala AI
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Hotový PR (testy, které PR musí mít); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): test strategy a regression inventory, contract test (Pact), P2P checklist o 9 položkách
 
 ## Podepisuješ

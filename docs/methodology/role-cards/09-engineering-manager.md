@@ -12,6 +12,7 @@ Status v catalogu: **doporučená** · Kdy se zve: Bude scope déle než 2 sprin
 - Kapacitu týmu na provoz a opravy po nasazení
 - Závislosti na jiných týmech (identita, data, platforma)
 - Odhad práce po nasazení v T-shirt velikostech
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Hotový PR (velikost a co kontroluje review); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): PI commit %, dependency map, capacity buffer 25 % (veto při > 80 %), 2denní spike
 
 ## Podepisuješ

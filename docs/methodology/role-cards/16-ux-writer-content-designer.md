@@ -11,6 +11,7 @@ Status v catalogu: **volitelná (trigger)** · Kdy se zve: User-facing copy / ma
 ## Přines do svého okna
 - Pravidla tónu a značky (brand voice)
 - Seznam stavů, na které se často zapomíná (chyba, prázdno, načítání)
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Design (tón a pravidla textů); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): plain language B1 / B2, pravidla ePrivacy / UCPD pro marketingová tvrzení
 
 ## Podepisuješ

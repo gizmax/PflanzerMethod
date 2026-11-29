@@ -12,6 +12,7 @@ Status v catalogu: **povinná při triggeru** · Kdy se zve: Pracujeme s daty u�
 - Jaká data AI vidí: žádná produkční data a osobní údaje v preview, promptech ani repu
 - Kam smí síť: co smí agent a preview volat ven (default nic mimo povolený seznam)
 - Kolik smí AI stát: strop tokenů / nákladů a kdo ho hlídá
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (bezpečnostní zásady firmy); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): STRIDE one-pager, třídy dat L1–L4, Approved AI Tool list a sandbox spec, SSO + MFA, DORA 3rd-party checklist
 
 ## Podepisuješ

@@ -12,6 +12,7 @@ Status v catalogu: **doporučená** · Kdy se zve: Změny v infra / deploy / run
 - Rollback: jak a za jak dlouho se vrátíme (vypnutí flagu, revert)
 - On-call: kdo má první týden telefon a jak ho zastihnout
 - První hodina: co se sleduje (chyby, latence, metrika z Kickoffu) a kdo se dívá
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (výkon a provozní zásady); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): sandbox spec, approved runtime list, SLO baseline, observability contract (OTel), deploy footprint
 
 ## Podepisuješ

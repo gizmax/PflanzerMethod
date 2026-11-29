@@ -19,7 +19,7 @@ definition of a finished PR); AI builders read it and the winner's deviations ar
 - [Comparison of 13 AI development methods](https://github.com/gizmax/PflanzerMethod/blob/main/docs/research/srovnani-metod-2026.md): research document (Czech).
 
 Key facts: Kickoff 15 min, Build 3 h, feedback round 3-5 days, decision 60-90 min, Ship 1-2 days.
-Ship quality threshold 80 of 100 for a pilot, 85 for production. 968 automated tests. 28 trial
+Ship quality threshold 80 of 100 for a pilot, 85 for production. 980 automated tests. 28 trial
 runs on fictional projects; no results from real companies yet. Not intended for payments,
 AI Act high-risk or DORA systems without a governance layer, native mobile apps, or projects
 with strong external dependencies that cannot be simulated.

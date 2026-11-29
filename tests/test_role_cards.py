@@ -28,7 +28,7 @@ def test_every_role_has_complete_card() -> None:
         assert card, f"role #{role['idx']} has no card"
         for field in roles.CARD_FIELDS:
             assert card.get(field), f"role #{role['idx']}: empty card.{field}"
-        assert 2 <= len(card["bring"]) <= 4, role["idx"]
+        assert 2 <= len(card["bring"]) <= 5, role["idx"]  # 5th = firemní standard (ADR-0030)
         assert 2 <= len(card["red_flags"]) <= 3, role["idx"]
         assert card["sign_off"], role["idx"]
         for tier in roles.TIERS:

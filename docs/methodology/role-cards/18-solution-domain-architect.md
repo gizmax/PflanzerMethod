@@ -11,6 +11,7 @@ Status v catalogu: **volitelná (trigger)** · Kdy se zve: Multi-team scope (≥
 ## Přines do svého okna
 - Hranice domén, kterých se varianty dotýkají
 - Seznam týmů, které změna ovlivní
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Kód a frameworky (architektonické zásady); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): bounded contexts a domain model, integration map, ADR archiv, breaking-change registr
 
 ## Podepisuješ

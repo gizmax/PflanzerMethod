@@ -12,6 +12,7 @@ Status v catalogu: **doporučená** · Kdy se zve: Osobní data, marketing, nove
 - Jaké osobní údaje varianty zpracují a na jakém základě
 - Zda je ve hře AI Act vyššího rizika nebo zvláštní kategorie dat
 - Tvrzení v UI (marketing), která musí jít doložit
+- Svou část firemního standardu (`.pflanzer/STANDARD.md`): Požadavky (právní a GDPR zásady firmy); stačí odkaz nebo „nemáme“
 - Pro hlubší kontrolu (stupeň Full): RoPA, DPIA trigger checklist (GDPR čl. 35), DPA + SCC per dodavatel, AI Act risk-tier
 
 ## Podepisuješ
